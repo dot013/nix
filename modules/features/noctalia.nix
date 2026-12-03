@@ -322,6 +322,12 @@
               always_show_status_bar = false;
             };
           };
+
+          programs.zen-browser.profiles."default".userChrome = ''
+            * {
+              border-radius: 0px !important;
+            }
+          '';
         }
         (let
           apps = with pkgs.kdePackages; [
