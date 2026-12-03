@@ -309,35 +309,35 @@
       pkgs,
       system,
       ...
-    }:
-      with lib; let
-        inherit (pkgs) callPackage;
-      in {
-        audacity = callPackage ./packages/audacity.nix {};
-        infiltrator = self.nixosConfigurations."infiltrator".config.system.build.isoImage;
-        playit-agent = callPackage ./packages/playit-agent.nix {};
-        images = {
-          nix-runner = callPackage ./packages/images/nix-runner.nix {nixSrc = inputs.nix;};
+    }: let
+      inherit (pkgs) callPackage;
+    in {
+      audacity = callPackage ./packages/audacity.nix {};
+      pixora-icons = callPackage ./packages/pixora-icons.nix {};
+      infiltrator = self.nixosConfigurations."infiltrator".config.system.build.isoImage;
+      playit-agent = callPackage ./packages/playit-agent.nix {};
+      images = {
+        nix-runner = callPackage ./packages/images/nix-runner.nix {nixSrc = inputs.nix;};
+      };
+      devkit = let
+        callWrapper = p: as: callPackage p (as // {inherit (self.lib) wrapPackage;});
+      in rec {
+        ghostty = callWrapper ./packages/devkit/ghostty.nix {};
+        git = callWrapper ./packages/devkit/git.nix {};
+        lazygit = callWrapper ./packages/devkit/lazygit.nix {};
+        lynx = callWrapper ./packages/devkit/lynx.nix {};
+        starship = callWrapper ./packages/devkit/starship {};
+        yazi = callWrapper ./packages/devkit/yazi {};
+        zellij = callWrapper ./packages/devkit/zellij {
+          neovim = inputs.neovim.packages.${system}.neovim;
+          inherit git lazygit lynx starship yazi zsh;
         };
-        devkit = let
-          callWrapper = p: as: callPackage p (as // {inherit (self.lib) wrapPackage;});
-        in rec {
-          ghostty = callWrapper ./packages/devkit/ghostty.nix {command = "${getExe zellij}";};
-          git = callWrapper ./packages/devkit/git.nix {};
-          lazygit = callWrapper ./packages/devkit/lazygit.nix {};
-          lynx = callWrapper ./packages/devkit/lynx.nix {};
-          starship = callWrapper ./packages/devkit/starship {};
-          yazi = callWrapper ./packages/devkit/yazi {};
-          zellij = callWrapper ./packages/devkit/zellij {
-            neovim = inputs.neovim.packages.${system}.neovim;
-            inherit git lazygit lynx starship yazi zsh;
-          };
-          zsh = callWrapper ./packages/devkit/zsh.nix {
-            neovim = inputs.neovim.packages.${system}.neovim;
-            inherit git lazygit lynx starship yazi;
-          };
+        zsh = callWrapper ./packages/devkit/zsh.nix {
+          neovim = inputs.neovim.packages.${system}.neovim;
+          inherit git lazygit lynx starship yazi;
         };
-      });
+      };
+    });
 
     devShells = forAllSystems ({
       lib,

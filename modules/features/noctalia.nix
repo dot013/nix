@@ -382,6 +382,50 @@
             };
           };
         })
+        (let
+          isInstalledIn = ps: name:
+            pipe ps [
+              (map (p: getName p))
+              unique
+              (sort lessThan)
+              (elem name)
+            ];
+          isInstalled = name:
+            elem true [
+              (isInstalledIn config.home.packages name)
+              (isInstalledIn osConfig.environment.systemPackages name)
+            ];
+
+          overrideDesktopIcon = ip: p:
+            pipe (readDir "${p}/share/applications") [
+              (filterAttrs (n: _: hasSuffix ".desktop" n))
+              (mapAttrs (n: _:
+                pipe (readFile "${p}/share/applications/${n}") [
+                  (splitString "\n")
+                  (ls: let
+                    i = lists.findFirstIndex (l: hasPrefix "Icon=" l) null ls;
+                  in
+                    if isNull i
+                    then ls
+                    else replaceElemAt ls i "Icon=${ip}")
+                  (join "\n")
+                ]))
+              (mapAttrs' (n: v: nameValuePair "applications/${n}" {text = v;}))
+            ];
+        in {
+          gtk.enable = true;
+          gtk.iconTheme.name = "pixora";
+          gtk.iconTheme.package = self.packages.${pkgs.stdenv.hostPlatform.system}.pixora-icons;
+
+          xdg.dataFile =
+            {}
+            // (optionalAttrs (config.programs?luciole && config.programs.luciole.enable)
+              (overrideDesktopIcon "thunar" config.programs.luciole.package));
+
+          home.packages = [
+            config.gtk.iconTheme.package
+          ];
+        })
       ];
     };
 }
