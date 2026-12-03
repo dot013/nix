@@ -323,6 +323,65 @@
             };
           };
         }
+        (let
+          apps = with pkgs.kdePackages; [
+            ark
+            elisa
+            filelight
+            gwenview
+            kdeconnect-kde
+            kget
+            kleopatra
+            kmousetool
+            korganizer
+            koko
+            ktorrent
+            okular
+          ];
+        in {
+          home.packages = apps;
+
+          programs.mpv.enable = true;
+          programs.mpv.package = pkgs-unstable.mpv;
+
+          xdg.enable = true;
+
+          xdg.userDirs.enable = true;
+
+          xdg.mimeApps.enable = true;
+          xdg.mimeApps.defaultApplicationPackages =
+            apps
+            ++ [
+              config.programs.mpv.package
+            ];
+
+          xdg.portal.enable = true;
+          xdg.portal.extraPortals = [
+            inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+            inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-umbriel
+            pkgs.kdePackages.xdg-desktop-portal-kde
+          ];
+          xdg.portal.config.common = {
+            default = ["umbriel" "kde"];
+            "org.freedesktop.impl.portal.FileChooser" = ["luciole" "umbriel" "kde"];
+          };
+
+          systemd.user.services.polkit-gnome-authentication-agent-1 = {
+            Unit = {
+              Wants = ["graphical-session.target"];
+              After = ["graphical-session.target"];
+            };
+            Install = {
+              WantedBy = ["graphical-session.target"];
+            };
+            Service = {
+              Type = "simple";
+              ExecStart = "${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1";
+              Restart = "on-failure";
+              RestartSec = 1;
+            };
+          };
+        })
       ];
     };
 }
