@@ -17,9 +17,10 @@
     self.nixosModules.features.flatpak
     self.nixosModules.features.fonts
     self.nixosModules.features.gaming
-    self.nixosModules.features.gnome-tiling
+    # self.nixosModules.features.gnome-tiling
     self.nixosModules.features.locale-brazil
     self.nixosModules.features.media
+    self.nixosModules.features.noctalia
     self.nixosModules.features.obsidian
     # self.nixosModules.features.plymouth
     self.nixosModules.features.preservation
@@ -36,9 +37,10 @@
       self.homeManagerModules.features.devkit
       self.homeManagerModules.features.flatpak
       self.homeManagerModules.features.gaming
-      self.homeManagerModules.features.gnome-tiling
+      # self.homeManagerModules.features.gnome-tiling
       self.homeManagerModules.features.media
       self.homeManagerModules.features.minecraft
+      self.homeManagerModules.features.noctalia
       self.homeManagerModules.features.obsidian
       self.homeManagerModules.features.vesktop
       self.homeManagerModules.features.vivaldi
@@ -49,6 +51,7 @@
   };
 
   nix.allowUnfreeList = ["obsidian" "vivaldi"];
+  nix.settings.trusted-users = ["guz"];
 
   # Users
   users.users."guz" = {

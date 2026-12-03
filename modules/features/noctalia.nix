@@ -1,0 +1,328 @@
+{
+  nixos = {inputs, ...}: {
+    imports = [
+      inputs.umbriel.nixosModules.default
+    ];
+
+    programs.umbriel.enable = true;
+
+    services.gvfs.enable = true;
+
+    security.rtkit.enable = true;
+    services.pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+    };
+
+    security.polkit.enable = true;
+    security.polkit.extraConfig = ''
+      polkit.addRule(function(action, subject) {
+        if (subject.isInGroup("wheel"))
+          return polkit.Result.YES;
+      });
+    '';
+
+    sops.secrets = {
+      "features/noctalia/home_nextcloud/password" = {owner = "guz";};
+    };
+
+    xdg.icons.enable = true;
+  };
+  homeManager = {
+    config,
+    osConfig,
+    inputs,
+    lib,
+    options,
+    pkgs,
+    pkgs-unstable,
+    self,
+    ...
+  }:
+    with lib; {
+      imports = [
+        inputs.umbriel.homeModules.default
+        inputs.noctalia.homeModules.default
+        inputs.luciole.homeModules.default
+      ];
+      config = mkMerge [
+        {
+          services.kdeconnect.enable = true;
+          services.kdeconnect.indicator = true;
+
+          programs.umbriel.enable = true;
+          programs.umbriel.settings = let
+            noctalia = getExe config.programs.noctalia.package;
+          in {
+            appearance = {
+              border_width = 2;
+              corner_radius = 0;
+            };
+            appearance.blur = {
+              enabled = true;
+              radius = 10;
+            };
+            appearance.title_bar = {
+              mode = "on";
+              button_glyph = "always";
+            };
+            general.autostart = [
+              noctalia
+            ];
+            input.keyboard = {
+              layout = "br";
+              variant = "abnt2";
+            };
+            input.focus = {
+              follows_mouse = "sloppy";
+            };
+            keybinds = let
+              lastChar = s: last (stringToCharacters s);
+            in
+              {
+                "Mod+Q" = "spawn ${getExe config.programs.ghostty.package}";
+                "Mod+C" = "window-close";
+                "Mod+S" = "spawn ${noctalia} msg panel-toggle launcher";
+                "Mod+F" = "window-toggle-fullscreen";
+                "Mod+Shift+F" = "window-toggle-floating";
+                "Mod+Ctrl+F" = "window-toggle-pinned";
+                "Print" = "spawn ${noctalia} msg screenshot-region";
+                "Ctrl+Print" = "spawn ${noctalia} msg screenshot-window";
+
+                "Mod+H" = "window-focus-or-output-left";
+                "Mod+J" = "window-focus-or-output-down";
+                "Mod+K" = "window-focus-or-output-up";
+                "Mod+L" = "window-focus-or-output-right";
+              }
+              // (pipe (range 1 5) [
+                (map (w: toString w))
+                (map (w: [
+                  (nameValuePair "Mod+${lastChar w}" "workspace-switch ${w} --output HDMI-A-1")
+                  (nameValuePair "Mod+Shift+${lastChar w}" "window-move-to-workspace ${w} --output HDMI-A-1")
+                ]))
+                flatten
+                listToAttrs
+              ])
+              // (pipe (range 6 10) [
+                (map (w: toString w))
+                (map (w: [
+                  (nameValuePair "Mod+${lastChar w}" "workspace-switch ${w} --output DP-3")
+                  (nameValuePair "Mod+Shift+${lastChar w}" "window-move-to-workspace ${w} --output DP-3")
+                ]))
+                flatten
+                listToAttrs
+              ]);
+            layout = {
+              mode = "dwindle";
+              gap = 5;
+            };
+            layout.dwindle = {};
+            output.HDMI-A-1 = {
+              mode = "2560x1080@59.978";
+              position = [0 0];
+              workspaces = 5;
+              workspace_axis = "horizontal";
+              focus_at_startup = true;
+            };
+            output.DP-3 = {
+              mode = "1920x1080@60.000";
+              position = [2560 0];
+              workspaces = 5;
+              workspace_axis = "horizontal";
+            };
+            colors = with config.lib.stylix.colors.withHashtag; {
+              background = base00;
+              text_primary = base05;
+              text_muted = base03;
+              accent_primary = base05;
+              accent_secondary = base03;
+              backdrop = base00;
+              shadow = base00;
+
+              border = {
+                focused = base05;
+                unfocused = base02;
+                outer = base02;
+              };
+              title_bar = {
+                background = base00;
+                background_unfocused = base00;
+                close = base08;
+                close_glyph = base00;
+                maximize = base0A;
+                maximize_glyph = base00;
+                minimize = base0B;
+                minimize_glyph = base00;
+                text = base05;
+                text_unfocused = base03;
+              };
+            };
+          };
+
+          programs.noctalia.enable = true;
+          programs.noctalia.extraPackages = with pkgs; [
+            gpu-screen-recorder
+            slurp
+            nix-search-tv
+            fzf
+            nvtopPackages.amd
+            (python3.withPackages (pp:
+              with pp; [
+                pillow
+              ]))
+            procps
+            ffmpeg
+          ];
+          programs.noctalia.settings = with config.lib.stylix.colors.withHashtag; {
+            control_center = {
+              hidden_tabs = ["monitor"];
+            };
+            theme = {
+              mode = config.stylix.polarity;
+              source = "custom";
+              custom_palette = "stylix";
+              templates = {
+                enable_builtin_templates = true;
+                builtin_ids = [
+                  "umbriel"
+                  "luciole"
+                ];
+              };
+            };
+            shell.launcher = {
+              layout = "simple";
+              categories = false;
+              show_settings_button = false;
+              show_session_button = false;
+            };
+            bar = {
+              order = ["main"];
+              default = {
+                enabled = true;
+
+                border = base02;
+                border_width = 2;
+                radius = 0;
+                radius_top_left = 0;
+                radius_top_right = 0;
+                radius_bottom_left = 0;
+                radius_bottom_right = 0;
+                concave_edge_corners = false;
+
+                start = ["workspaces"];
+                center = ["date" "clock"];
+                end = ["privacy" "spacer_2" "volume" "spacer_2" "notifications" "control-center"];
+
+                monitor.DP-3 = {
+                  start = [];
+                  center = [];
+                  end = ["workspaces"];
+                };
+              };
+            };
+            calendar = {
+              account.home_nextcloud = {
+                type = "caldav";
+                name = "Home";
+                provider = "custom";
+                server_url = "http://nextcloud.local/remote.php/dav/";
+                username = "guz";
+                credential_source = "file";
+                password_file = "${osConfig.sops.secrets."features/noctalia/home_nextcloud/password".path}";
+              };
+            };
+            plugins = {
+              enabled = [
+                "demencia89/androidconnect"
+                "knyrps/nix-search"
+                "tordex/nvtop"
+                "h-jangra/region-recorder"
+              ];
+              source = [
+                {
+                  name = "community";
+                  kind = "path";
+                  location = "${inputs.noctalia-community-plugins}";
+                  enabled = true;
+                }
+              ];
+            };
+            widget.date = {format = "{:%d %b}";};
+            widget.privacy = {hide_inactive = true;};
+            widget.spacer_2 = {type = "spacer";};
+            widget.workspaces = {
+              empty_color = "primary_container";
+              occupied_color = "primary_container";
+              pill_scale = 0.5;
+              show_labels = false;
+              style = "regular";
+            };
+            wallpaper.default = {
+              # path = ../../static/evangelion-unit-02-3840x2160-14082-modified.png;
+              path = config.stylix.image;
+            };
+          };
+          programs.noctalia.customPalettes = mkIf (config.lib?stylix) {
+            "stylix".dark = with config.lib.stylix.colors.withHashtag; {
+              mPrimary = base05;
+              mOnPrimary = base00;
+              mSecondary = base0E;
+              mOnSecondary = base00;
+              mTertiary = base0C;
+              mOnTertiary = base00;
+              mError = base08;
+              mOnError = base00;
+              mSurface = base00;
+              mOnSurface = base05;
+              mHover = base0C;
+              mOnHover = base00;
+              mSurfaceVariant = base01;
+              mOnSurfaceVariant = base04;
+              mOutline = base03;
+              mShadow = base00;
+              terminal = {
+                foreground = base05;
+                background = base00;
+                cursor = base05;
+                cursorText = base00;
+                selectionFg = base05;
+                selectionBg = base02;
+                normal = {
+                  black = base00;
+                  red = base08;
+                  green = base0B;
+                  yellow = base0A;
+                  blue = base0D;
+                  magenta = base0E;
+                  cyan = base0C;
+                  white = base05;
+                };
+                bright = {
+                  black = base03;
+                  red = base08;
+                  green = base0B;
+                  yellow = base0A;
+                  blue = base0D;
+                  magenta = base0E;
+                  cyan = base0C;
+                  white = base07;
+                };
+              };
+            };
+          };
+
+          programs.luciole.enable = true;
+          programs.luciole.settings = {
+            browser = {
+              remember_folder_views = true;
+              show_hidden = true;
+              always_show_tab_bar = false;
+              always_show_status_bar = false;
+            };
+          };
+        }
+      ];
+    };
+}

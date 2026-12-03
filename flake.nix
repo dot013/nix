@@ -68,6 +68,31 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
       inputs.home-manager.follows = "home-manager";
     };
+
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/cachix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    noctalia-community-plugins = {
+      url = "github:noctalia-dev/community-plugins";
+      flake = false;
+    };
+    luciole = {
+      url = "github:noctalia-dev/luciole/cachix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+  };
+
+  nixConfig = {
+    extra-substituters = ["https://nix-community.cachix.org" "https://noctalia.cachix.org"];
+    extra-trusted-public-keys = [
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
   };
 
   outputs = {
@@ -251,6 +276,7 @@
         gaming = (import ./modules/features/gaming.nix).nixos;
         gnome = (import ./modules/features/gnome.nix).nixos;
         gnome-tiling = (import ./modules/features/gnome-tiling.nix).nixos;
+        noctalia = (import ./modules/features/noctalia.nix).nixos;
         locale-brazil = ./modules/features/locale-brazil.nix;
         obsidian = (import ./modules/features/obsidian).nixos;
         qmk-keyboard = ./modules/features/qmk-keyboard.nix;
@@ -269,6 +295,7 @@
         gnome = (import ./modules/features/gnome.nix).homeManager;
         gnome-tiling = (import ./modules/features/gnome-tiling.nix).homeManager;
         media = (import ./modules/features/media.nix).homeManager;
+        noctalia = (import ./modules/features/noctalia.nix).homeManager;
         minecraft = ./modules/features/minecraft.nix;
         obsidian = (import ./modules/features/obsidian).homeManager;
         vesktop = ./modules/features/vesktop.nix;
