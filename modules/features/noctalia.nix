@@ -328,6 +328,48 @@
               border-radius: 0px !important;
             }
           '';
+
+          programs.fastfetch.enable = true;
+          programs.fastfetch.settings = {
+            logo = {
+              type = "file";
+              source = "${../../static/guz.txt}";
+              padding.top = 2;
+              padding.left = 2;
+              color."1" = "white";
+            };
+            display = {
+              color.keys = "white";
+              color.title = "light_white";
+            };
+            modules = let
+              sperator = {
+                type = "separator";
+                string = " ";
+                length = "1";
+              };
+            in [
+              "title"
+              sperator
+              {
+                type = "os";
+                key = "OS";
+                format = "{name} {version}";
+              }
+              {
+                type = "kernel";
+                key = "Kernel";
+              }
+              "cpu"
+              "gpu"
+              "memory"
+              sperator
+              "theme"
+              "icons"
+              "cursor"
+              sperator
+            ];
+          };
         }
         (let
           apps = with pkgs.kdePackages; [
