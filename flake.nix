@@ -313,6 +313,7 @@
       inherit (pkgs) callPackage;
     in {
       audacity = callPackage ./packages/audacity.nix {};
+      pixel-linux-cursor = callPackage ./packages/pixel-linux-cursor.nix {};
       pixora-icons = callPackage ./packages/pixora-icons.nix {};
       infiltrator = self.nixosConfigurations."infiltrator".config.system.build.isoImage;
       playit-agent = callPackage ./packages/playit-agent.nix {};

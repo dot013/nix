@@ -422,6 +422,8 @@
           gtk.enable = true;
           gtk.iconTheme.name = "pixora";
           gtk.iconTheme.package = self.packages.${pkgs.stdenv.hostPlatform.system}.pixora-icons;
+          gtk.cursorTheme.name = "Pixel-Linux-Cursor";
+          gtk.cursorTheme.package = self.packages.${pkgs.stdenv.hostPlatform.system}.pixel-linux-cursor;
 
           xdg.dataFile =
             {}
