@@ -28,6 +28,8 @@
       "features/noctalia/home_nextcloud/password" = {owner = "guz";};
     };
 
+    environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
     xdg.icons.enable = true;
   };
   homeManager = {
