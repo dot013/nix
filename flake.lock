@@ -115,10 +115,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796435179,
-        "narHash": "sha256-3rp68caiYg7CncRgp9xLkzAzXNvysLvalrAXURDg4Ko=",
+        "lastModified": 1796501470,
+        "narHash": "sha256-SU185zJSgsDiGGzqnfaRG1y41MKX2AscQ8sP99xcUTg=",
         "ref": "release/v0.5.4-beta.1",
-        "rev": "3bf2fc31e514ed25a7c771cc3b71748b005f3d05",
+        "rev": "a4ba9c0f811758a6a9ccbc3940cf68be354faa24",
         "revCount": 61,
         "type": "git",
         "url": "https://code.capytal.cc/sixsides/favelasmp"
