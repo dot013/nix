@@ -44,6 +44,15 @@
     home.stateVersion = "25.11";
   };
 
+  services.power-profiles-daemon.enable = false;
+  services.thermald.enable = true;
+  services.tlp.enable = true;
+  services.logind.settings.Login = {
+    HandleLidSwitch = "lock";
+    HandleLidSwitchExternalPower = "lock";
+    HandleLidSwitchDocked = "ignore";
+  };
+
   users.users."guz" = {
     extraGroups = ["wheel" "guz"];
     isNormalUser = true;
