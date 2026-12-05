@@ -76,8 +76,7 @@ in {
         ];
       };
       server = {
-        DOMAIN = "code.capytal.cc";
-        ROOT_URL = "https://${server.DOMAIN}";
+        ROOT_URL = "https://code.capytal.cc";
         PUBLIC_URL_DETECTION = "auto";
         HTTP_PORT = 9965;
         LFS_START_SERVER = true;
@@ -88,7 +87,7 @@ in {
       };
       service = {
         DISABLE_REGISTRATION = true;
-        REQUIRE_SIGNIN_VIEW = "expensive"; # Fuck You AI scrappers
+        # REQUIRE_SIGNIN_VIEW = "expensive"; # Fuck You AI scrappers
       };
       database = {
         DB_TYPE = "sqlite3";
@@ -276,48 +275,60 @@ in {
     policy = {
       useDefaultBotRules = true;
       extraBots = [
+        {
+          # INFO: Agressive blocking
+          #
+          # Some bots seems to be using real browsers and even with the
+          # REQUIRE_SIGNIN_VIEW, the requests are slowing down the Gitea instance.
+          # So we will fully block, not even a login redirect, when:
+          # - it is a request directly to an expensive page
+          # - the method is HEAD or GET
+          # - there's no auth cookie and no auth header
+          name = "block-expensive";
+          action = "DENY";
+          expression = {
+            all = [
+              "(${strings.join " || " [
+                ''path.contains("/commit/")''
+                ''path.contains("/commits/")''
+                ''path.contains("/compare/")''
+                ''path.contains("/blame/")''
+                ''path.contains("/archive/")''
+                ''path.contains("/raw/")''
+              ]})"
+              ''(method == "HEAD" || method == "GET")''
+              (''!(("Cookie" in headers) && headers["Cookie"].contains("${cfg.settings.session.COOKIE_NAME}"))''
+                + " && "
+                + ''!("Authorization" in headers)'')
+            ];
+          };
+        }
+        {
+          name = "low-treat-clients";
+          action = "ALLOW";
+          expression = {
+            any = [
+              ''userAgent.contains("Discordbot")''
+              ''userAgent.contains("curl")''
+              ''userAgent.contains("git")''
+            ];
+          };
+        }
+        {
+          name = "assets";
+          action = "ALLOW";
+          expression = {
+            any = [
+              ''path.startsWith("/avatars/")''
+              ''path.endsWith(".tar.gz")''
+              ''path.endsWith(".zip")''
+            ];
+          };
+        }
         {import = "(data)/apps/gitea-rss-feeds.yaml";}
         {import = "(data)/clients/git.yaml";}
         {import = "(data)/clients/go-get.yaml";}
         {import = "(data)/common/keep-internet-working.yaml";}
-        {
-          name = "discord-webhook-avatars";
-          action = "ALLOW";
-          expression = {
-            all = [
-              ''userAgent.contains("Discordbot")''
-              ''path.startsWith("/avatars/")''
-            ];
-          };
-        }
-        # {
-        #   # INFO: Agressive blocking
-        #   #
-        #   # Some bots seems to be using real browsers and even with the
-        #   # REQUIRE_SIGNIN_VIEW, the requests are slowing down the Gitea instance.
-        #   # So we will fully block, not even a login redirect, when:
-        #   # - it is a request directly to an expensive page
-        #   # - the method is HEAD or GET
-        #   # - there's no auth cookie and no auth header
-        #   name = "block-expensive";
-        #   action = "DENY";
-        #   expression = {
-        #     all = [
-        #       "(${strings.join " || " [
-        #         ''path.contains("/commit/")''
-        #         ''path.contains("/commits/")''
-        #         ''path.contains("/compare/")''
-        #         ''path.contains("/blame/")''
-        #         ''path.contains("/archive/")''
-        #         ''path.contains("/raw/")''
-        #       ]})"
-        #       ''(method == "HEAD" || method == "GET")''
-        #       (''!(("Cookie" in headers) && headers["Cookie"].contains("${cfg.settings.session.COOKIE_NAME}"))''
-        #         + " && "
-        #         + ''!("Authorization" in headers)'')
-        #     ];
-        #   };
-        # }
       ];
     };
     settings = {
@@ -332,7 +343,7 @@ in {
   };
 
   services.caddy.virtualHosts = {
-    "${cfg.settings.server.DOMAIN}".extraConfig = ''
+    "code.capytal.cc".extraConfig = ''
       header {
         X-Frame-Options "SAMEORIGIN"
         X-Content-Type-Options "nosniff"
