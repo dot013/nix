@@ -123,8 +123,6 @@ in {
         }
         // mods.proxy;
       package = pkgs.velocityServers.velocity.override {
-        url = "https://fill-data.papermc.io/v1/objects/0ec616020166465dacca3b790d3db2b246f8f7c13b3aaacaae60c825744a66e0/velocity-3.5.0-SNAPSHOT-605.jar";
-        sha256 = "0ec616020166465dacca3b790d3db2b246f8f7c13b3aaacaae60c825744a66e0";
         jre_headless = pkgs.jdk25_headless;
       };
     };
@@ -154,6 +152,8 @@ in {
         "-XX:G1MaxNewSizePercent=80"
         "-XX:G1MixedGCLiveThresholdPercent=50"
         "-XX:+AlwaysPreTouch"
+        "-Dvelocity.packet-decode-logging=true"
+        "-Dvelocity.max-plugin-message-payload-size=1730517"
       ];
       package = pkgs.fabricServers."fabric-${replaceStrings ["."] ["_"] mcVersion}".override {
         jre_headless = pkgs.jdk25_headless;
@@ -305,9 +305,23 @@ in {
           (join "\n")
         ];
       autoStart = false;
+      jvmOpts = join " " [
+        "-Xms2G"
+        "-Xmx2G"
+        "-XX:+UseG1GC"
+        "-XX:+UnlockExperimentalVMOptions"
+        "-XX:MaxGCPauseMillis=100"
+        "-XX:+DisableExplicitGC"
+        "-XX:TargetSurvivorRatio=90"
+        "-XX:G1NewSizePercent=50"
+        "-XX:G1MaxNewSizePercent=80"
+        "-XX:G1MixedGCLiveThresholdPercent=50"
+        "-XX:+AlwaysPreTouch"
+        "-Dvelocity.packet-decode-logging=true"
+        "-Dvelocity.max-plugin-message-payload-size=1730517"
+      ];
       inherit
         (cfg.servers."favelasmp")
-        jvmOpts
         package
         managementSystem
         environment
@@ -368,6 +382,8 @@ in {
         "-XX:G1MaxNewSizePercent=80"
         "-XX:G1MixedGCLiveThresholdPercent=50"
         "-XX:+AlwaysPreTouch"
+        "-Dvelocity.packet-decode-logging=true"
+        "-Dvelocity.max-plugin-message-payload-size=1730517"
       ];
       package = pkgs.fabricServers."fabric-${replaceStrings ["."] ["_"] mcVersion}".override {
         jre_headless = pkgs.jdk25_headless;
