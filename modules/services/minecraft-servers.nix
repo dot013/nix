@@ -120,6 +120,16 @@ in {
           # Voicechat
           "plugins/voicechat/voicechat-proxy.properties" =
             config.sops.secrets."services/minecraft/proxy-voicechat-properties".path;
+
+          # ViaVersion
+          "config/floodgate/config.yml".value =
+            (importYAML (pkgs.fetchurl {
+              url = "https://raw.githubusercontent.com/ViaVersion/ViaVersion/7a8f0c1e2be37855745823d276900a639a844468/common/src/main/resources/assets/viaversion/config.yml";
+              hash = "";
+            }))
+            // {
+              block-versions = ["1.20.5-1.20.6" "1.21-1.21.1" "1.21.2-1.21.3" "1.21.4"];
+            };
         }
         // mods.proxy;
       package = pkgs.velocityServers.velocity.override {
