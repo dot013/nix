@@ -41,7 +41,14 @@
     self,
     ...
   }:
-    with lib; {
+    with lib; let
+      isLaptop =
+        (osConfig.services.power-profiles-daemon.enable)
+        || (osConfig.services.thermald.enable)
+        || (osConfig.services.tlp.enable)
+        || (osConfig.services.logind.settings.Login.HandleLidSwitch != "")
+        || (osConfig.services.logind.settings.Login.HandleLidSwitch != null);
+    in {
       imports = [
         inputs.umbriel.homeModules.default
         inputs.noctalia.homeModules.default
@@ -78,6 +85,14 @@
             input.focus = {
               follows_mouse = "sloppy";
             };
+            input.device = [
+              {
+                name = "Virtual core pointer";
+                tap = true;
+                natural_scroll = false;
+                click_method = "clickfinger";
+              }
+            ];
             keybinds = let
               lastChar = s: last (stringToCharacters s);
             in
@@ -96,37 +111,55 @@
                 "Mod+K" = "window-focus-or-output-up";
                 "Mod+L" = "window-focus-or-output-right";
               }
-              // (pipe (range 1 5) [
-                (map (w: toString w))
-                (map (w: [
-                  (nameValuePair "Mod+${lastChar w}" "workspace-switch ${w} --output HDMI-A-1")
-                  (nameValuePair "Mod+Shift+${lastChar w}" "window-move-to-workspace ${w} --output HDMI-A-1")
+              // (optionalAttrs isLaptop
+                (pipe (range 1 5) [
+                  (map (w: toString w))
+                  (map (w: [
+                    (nameValuePair "Mod+${lastChar w}" "workspace-switch ${w} --output eDP-1")
+                    (nameValuePair "Mod+Shift+${lastChar w}" "window-move-to-workspace ${w} --output eDP-1")
+                  ]))
+                  flatten
+                  listToAttrs
                 ]))
-                flatten
-                listToAttrs
-              ])
-              // (pipe (range 6 10) [
-                (map (w: toString w))
-                (map (w: [
-                  (nameValuePair "Mod+${lastChar w}" "workspace-switch ${w} --output DP-3")
-                  (nameValuePair "Mod+Shift+${lastChar w}" "window-move-to-workspace ${w} --output DP-3")
-                ]))
-                flatten
-                listToAttrs
-              ]);
+              // (optionalAttrs (!isLaptop)
+                (pipe (range 1 5) [
+                  (map (w: toString w))
+                  (map (w: [
+                    (nameValuePair "Mod+${lastChar w}" "workspace-switch ${w} --output HDMI-A-1")
+                    (nameValuePair "Mod+Shift+${lastChar w}" "window-move-to-workspace ${w} --output HDMI-A-1")
+                  ]))
+                  flatten
+                  listToAttrs
+                ])
+                // (pipe (range 6 10) [
+                  (map (w: toString w))
+                  (map (w: [
+                    (nameValuePair "Mod+${lastChar w}" "workspace-switch ${w} --output DP-3")
+                    (nameValuePair "Mod+Shift+${lastChar w}" "window-move-to-workspace ${w} --output DP-3")
+                  ]))
+                  flatten
+                  listToAttrs
+                ]));
             layout = {
               mode = "dwindle";
               gap = 5;
             };
             layout.dwindle = {};
-            output.HDMI-A-1 = {
+            output.eDP-1 = mkIf isLaptop {
+              mode = "1366x768@59.80";
+              position = [0 0];
+              workspaces = 5;
+              workspace_axis = "horizontal";
+              focus_at_startup = true;
+            };
+            output.HDMI-A-1 = mkIf (!isLaptop) {
               mode = "2560x1080@59.978";
               position = [0 0];
               workspaces = 5;
               workspace_axis = "horizontal";
               focus_at_startup = true;
             };
-            output.DP-3 = {
+            output.DP-3 = mkIf (!isLaptop) {
               mode = "1920x1080@60.000";
               position = [2560 0];
               workspaces = 5;
@@ -210,12 +243,16 @@
                 radius_bottom_left = 0;
                 radius_bottom_right = 0;
                 concave_edge_corners = false;
+                margin_ends = 3;
 
                 start = ["workspaces"];
                 center = ["date" "clock"];
-                end = ["privacy" "spacer_2" "volume" "spacer_2" "notifications" "control-center"];
+                end =
+                  ["privacy" "spacer_2" "volume" "spacer_2" "notifications"]
+                  ++ (optionals isLaptop ["battery"])
+                  ++ ["control-center"];
 
-                monitor.DP-3 = {
+                monitor.DP-3 = mkIf (!isLaptop) {
                   start = [];
                   center = [];
                   end = ["workspaces"];
@@ -250,6 +287,11 @@
               ];
             };
             widget.date = {format = "{:%d %b}";};
+            widget.battery = mkIf isLaptop {
+              display_mode = "glyph";
+              show_label = false;
+              peek = true;
+            };
             widget.privacy = {hide_inactive = true;};
             widget.spacer_2 = {type = "spacer";};
             widget.workspaces = {
@@ -395,6 +437,7 @@
           xdg.enable = true;
 
           xdg.userDirs.enable = true;
+          xdg.userDirs.setSessionVariables = true;
 
           xdg.mimeApps.enable = true;
           xdg.mimeApps.defaultApplicationPackages =
