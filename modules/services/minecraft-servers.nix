@@ -519,6 +519,7 @@ in {
       ];
     };
     "minecraft-servers-backup" = {
+      path = with pkgs; [_7zz curl];
       script = ''
         echo '/tellraw @a ["",{"text":"\n"},{"text":"<FavelaSMP>","bold":true,"color":"gold"},{"text":" Servidor reiniciando."},{"text":".\n "}]' > ${cfg.runDir}/favelasmp.stdin
 
@@ -539,7 +540,7 @@ in {
           "avatar_url": "https://favelasmp.guz.one/favicon.png"
         }' "$(date -u +%FT%TZ)")"
 
-        ${getExe pkgs.curl} -X POST "$webhook" \
+        curl -X POST "$webhook" \
           -H "Content-Type: application/json" \
           -d "$data"
 
@@ -557,14 +558,24 @@ in {
         echo "Creating backup directory"
         mkdir -p "$backup_dir"
 
-        echo "Changing directory ownser to ${cfg.user}:${cfg.group}"
+        echo "Changing directory owner to ${cfg.user}:${cfg.group}"
         chown ${cfg.user}:${cfg.group} -R "$backup_dir"
 
-        echo "Creating backup"
-        ${getExe pkgs.zip} "$backup_dir/favelasmp.zip" -u -r ${cfg.dataDir}/favelasmp/world
-
-        echo "Creating backup for guzkei"
-        ${getExe pkgs.zip} "$backup_dir/guzkei.zip" -u -r ${cfg.dataDir}/guzkei/world
+        ${pipe config.services.minecraft-servers.servers [
+          attrNames
+          (remove "proxy")
+          (map (d: ''
+            echo "Creating backup for ${d}"
+            cd "${cfg.dataDir}/${d}/world"
+            filelist="$(mktemp "${d}-world-filelist.XXXXX.txt")"
+            find \
+              ./datapacks ./level.dat ./players ./data ./dimensions \
+              ! -name "*.bkp" -and ! -name "*_old" -and -type f \
+              > $filelist
+            7zz a "$backup_dir/${d}.7z" @"$filelist" -t7z -spf -m0=lzma2 -mx=9 -r
+          ''))
+          (join "\n\n")
+        ]}
 
         sleep 1s
 
