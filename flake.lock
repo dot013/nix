@@ -110,18 +110,21 @@
     "favelasmp": {
       "inputs": {
         "nix-minecraft": "nix-minecraft",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
-        "lastModified": 1790605219,
-        "narHash": "sha256-0OCSU/AI3BIEonfBsEK2KfrPlTB30aauLhayiZq31Lk=",
-        "ref": "refs/heads/main",
-        "rev": "d4d5fee52f7ab5d76f297e2c3b71b3a96cba0091",
-        "revCount": 55,
+        "lastModified": 1796435179,
+        "narHash": "sha256-3rp68caiYg7CncRgp9xLkzAzXNvysLvalrAXURDg4Ko=",
+        "ref": "release/v0.5.4-beta.1",
+        "rev": "3bf2fc31e514ed25a7c771cc3b71748b005f3d05",
+        "revCount": 61,
         "type": "git",
         "url": "https://code.capytal.cc/sixsides/favelasmp"
       },
       "original": {
+        "ref": "release/v0.5.4-beta.1",
         "type": "git",
         "url": "https://code.capytal.cc/sixsides/favelasmp"
       }
@@ -430,7 +433,7 @@
     },
     "guzone": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
         "lastModified": 1787192630,
@@ -489,7 +492,7 @@
     "keikos": {
       "inputs": {
         "gitignore": "gitignore",
-        "nixpkgs": "nixpkgs_4",
+        "nixpkgs": "nixpkgs_3",
         "templ": "templ"
       },
       "locked": {
@@ -508,14 +511,14 @@
     },
     "loreddev-gitea": {
       "inputs": {
-        "nixpkgs": "nixpkgs_6"
+        "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1793307511,
-        "narHash": "sha256-383do9EmUfb2sD964th+krOfhNw0GIry/+nZfO5iaIw=",
+        "lastModified": 1796422990,
+        "narHash": "sha256-P6oNvvQkuk2q+wcZJPlffCE5BMAKssiP5yWTRy7vdFw=",
         "ref": "release/v28-loreddev.0",
-        "rev": "b5f8a2eea20f57ead0e95525690a50ed12adbf4c",
-        "revCount": 21785,
+        "rev": "a429baec2598a0b0153dd7c4d5ace5f7c91a21ae",
+        "revCount": 21855,
         "type": "git",
         "url": "https://code.capytal.cc/loreddev/gitea"
       },
@@ -566,7 +569,7 @@
       "inputs": {
         "godotdev": "godotdev",
         "mdfmt": "mdfmt",
-        "nixpkgs": "nixpkgs_7"
+        "nixpkgs": "nixpkgs_6"
       },
       "locked": {
         "lastModified": 1790341081,
@@ -632,11 +635,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1783397047,
-        "narHash": "sha256-aXPvDeF7F0sKg2MWglAtSz6h1R6a9+V7Y2k24At2Q9o=",
+        "lastModified": 1796345251,
+        "narHash": "sha256-uW+OtV7QOlT3lmf2Xz5+PHOG1kE0CfBT8w1fg8rACSI=",
         "owner": "infinidoge",
         "repo": "nix-minecraft",
-        "rev": "ed748d3593082a7e02d2c49b7643ecac3a7efde4",
+        "rev": "fcb84e73ad9601b13be72a1f0c47b72306b6de29",
         "type": "github"
       },
       "original": {
@@ -730,22 +733,6 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1783224372,
-        "narHash": "sha256-8i/87eeoqiGE4yOTjwSA3Eh/ziJRQEmd/unYU+K27sk=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "d407951447dcd00442e97087bf374aad70c04cea",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
         "lastModified": 1785318670,
         "narHash": "sha256-dN6Ou5x/+23FZLEpYP3IffO+NyJFzUlGumt1uu3MMaY=",
         "owner": "nixos",
@@ -760,7 +747,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_3": {
       "locked": {
         "lastModified": 1779560665,
         "narHash": "sha256-tpyBcxPpcQb8ukyNF7DoCwfSY3VPsxHoYwj00Cayv5o=",
@@ -776,7 +763,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1724322575,
         "narHash": "sha256-kRYwAdYsaICNb2WYcWtBFG6caSuT0v/vTAyR8ap0IR0=",
@@ -792,23 +779,20 @@
         "type": "github"
       }
     },
-    "nixpkgs_6": {
+    "nixpkgs_5": {
       "locked": {
-        "lastModified": 1793110635,
-        "narHash": "sha256-dhoW6VgFWlaodSY5jrBn+CF2FLmaUvDVgM7+C7T2+NM=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "31ecbaca1bdefa45dffc409f0250bd8039ea0010",
-        "type": "github"
+        "lastModified": 1796087880,
+        "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst"
       },
       "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
-    "nixpkgs_7": {
+    "nixpkgs_6": {
       "locked": {
         "lastModified": 1789006805,
         "narHash": "sha256-xB8mKMOx1IA9vTDNLmJZ6n4wCMq/cuWBBOzGCRnqxrU=",
@@ -824,7 +808,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_8": {
+    "nixpkgs_7": {
       "locked": {
         "lastModified": 1795745122,
         "narHash": "sha256-N/7kyclnRCYhFkDm/wd54JuWTAH+oj8iScl8jb9OcU4=",
@@ -952,7 +936,7 @@
         "nix": "nix",
         "nix-flatpak": "nix-flatpak",
         "nix-minecraft": "nix-minecraft_2",
-        "nixpkgs": "nixpkgs_8",
+        "nixpkgs": "nixpkgs_7",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
         "noctalia-community-plugins": "noctalia-community-plugins",
@@ -1082,7 +1066,7 @@
       "inputs": {
         "gitignore": "gitignore_2",
         "gomod2nix": "gomod2nix",
-        "nixpkgs": "nixpkgs_5",
+        "nixpkgs": "nixpkgs_4",
         "xc": "xc"
       },
       "locked": {

@@ -38,7 +38,10 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 
     capytalcc.url = "git+https://code.capytal.cc/capytal/capytal.cc";
-    favelasmp.url = "git+https://code.capytal.cc/sixsides/favelasmp";
+    favelasmp = {
+      url = "git+https://code.capytal.cc/sixsides/favelasmp?ref=release/v0.5.4-beta.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     guzone.url = "git+https://code.capytal.cc/dot013/guz.one";
     keikos.url = "git+https://code.capytal.cc/guz013/keikos.work";
     loreddev-gitea.url = "git+https://code.capytal.cc/loreddev/gitea?ref=release/v28-loreddev.0";
