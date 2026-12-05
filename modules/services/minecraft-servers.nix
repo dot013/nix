@@ -27,6 +27,16 @@ in {
 
   services.minecraft-servers.servers = let
     velocityToml = cfg.servers."proxy".files."velocity.toml".value;
+
+    mods = pipe ./minecraft-mods.json [
+      builtins.readFile
+      builtins.fromJSON
+      (mapAttrs (_: v: mapAttrs (_: f: pkgs.fetchurl {inherit (f) url sha512;}) v))
+    ];
+
+    modpack = inputs.favelasmp.packages.${pkgs.stdenv.hostPlatform.system}.modpack;
+    mcVersion = modpack.manifest.versions.minecraft;
+    fabricVersion = modpack.manifest.versions.fabric;
   in {
     "proxy" = {
       enable = true;
@@ -42,6 +52,18 @@ in {
         ];
       autoStart = true;
       stopCommand = "end";
+      jvmOpts = join " " [
+        "-Xms1G"
+        "-Xmx1G"
+        "-XX:+UseG1GC"
+        "-XX:G1HeapRegionSize=4M"
+        "-XX:+UnlockExperimentalVMOptions"
+        "-XX:+ParallelRefProcEnabled"
+        "-XX:+AlwaysPreTouch"
+        "-XX:MaxInlineLevel=15"
+        "-Dvelocity.packet-decode-logging=true"
+        "-Dvelocity.max-plugin-message-payload-size=1730517"
+      ];
       files = {
         "velocity.toml".value =
           (importTOML (pkgs.fetchurl {
@@ -62,89 +84,51 @@ in {
             ping-passthrough = "description";
             servers = {
               favelasmp = "127.0.0.1:30066";
-              halloween-rpg = "127.0.0.1:30067";
+              favelarpg = "127.0.0.1:30067";
               guzkei = "127.0.0.1:30068";
               try = ["favelasmp"];
             };
             show-max-players = 13;
           };
       };
-      symlinks = {
-        "forwarding.secret" =
-          config.sops.secrets."services/minecraft/proxy-secret".path;
+      symlinks =
+        {
+          "forwarding.secret" =
+            config.sops.secrets."services/minecraft/proxy-secret".path;
 
-        "plugins/global-whitelist-1.2.1.jar" = pkgs.fetchurl {
-          url = "https://cdn.modrinth.com/data/aKrMZ5cC/versions/sGDGYYQ2/global-whitelist-1.2.1.jar";
-          sha512 = "191324165509d39ac3b589e0bc4e79ac189e0f0873ea7f7a45652a9de20a2cad15a6941afa3a045e88f22649d20f78eb07b494f7ada1e7823e14a4bca900781a";
-        };
-        "plugins/global-whitelist/whitelist.json" =
-          config.sops.secrets."services/minecraft/favelasmp-whitelist".path;
-        "plugins/global-whitelist/config.properties".value = {
-          enforce-whitelist = true;
-          white-list = true;
-        };
-
-        "plugins/limited-offline-mode-1.2.jar" = pkgs.fetchurl {
-          url = "https://cdn.modrinth.com/data/cyWe0UpE/versions/39AVRi1e/limited-offline-mode-1.2.jar";
-          sha512 = "bef617152931885b8a23c8e668e6a179d21c28fc27ecae1212ea6fbfcfc583db4c62f4f3bdd5c523dae6c5a12d18e4e709a24eadb8ac088979def530f8f824f3";
-        };
-        "plugins/limited-offline-mode/allowed-users.txt" =
-          config.sops.secrets."services/minecraft/proxy-allowed-users".path;
-
-        "plugins/Geyser-Velocity.jar" = inputs.geysermc-velocity;
-        "plugins/Geyser-Velocity/config.yml" =
-          config.sops.secrets."services/minecraft/proxy-geyser-config".path;
-
-        "plugins/floodgate-velocity.jar" = inputs.floodgate-velocity;
-        "plugins/floodgate/config.yml".value =
-          cfg.servers."favelasmp".files."config/floodgate/config.yml".value
-          // {
-            send-floodgate-data = true;
+          # Whitelist
+          "plugins/global-whitelist/whitelist.json" =
+            config.sops.secrets."services/minecraft/favelasmp-whitelist".path;
+          "plugins/global-whitelist/config.properties".value = {
+            enforce-whitelist = true;
+            white-list = true;
           };
 
-        "plugins/ViaVersion-5.12.2-SNAPSHOT.jar" = pkgs.fetchurl {
-          url = "https://cdn.modrinth.com/data/P1OZGk5p/versions/rbF6L4o1/ViaVersion-5.12.2-SNAPSHOT.jar";
-          sha512 = "4a9781ebbccbc5930d50c45c2aab11ede4a3ccc4c8baf421fdead819547598bc9c4dc44ff666a9aa5c712eaa7cacc3f4b9ac716cad66e0974a6acf5a161d1ea5";
-        };
-        "plugins/ViaBackwards-5.10.1-SNAPSHOT.jar" = pkgs.fetchurl {
-          url = "https://cdn.modrinth.com/data/NpvuJQoq/versions/gsqwpQfb/ViaBackwards-5.12.2-SNAPSHOT.jar";
-          sha512 = "0c5eb942ee8e8b09c7e700490431a72c1cf7c8cad0736fd676f82d71db2422d491fd5f2186f699c1cd7a8c8f90b62bd470684dea34e9e7d3efe03160bfa496c0";
-        };
-        "plugins/ViaRewind-4.1.3.jar" = pkgs.fetchurl {
-          url = "https://cdn.modrinth.com/data/TbHIxhx5/versions/EPLCoxMK/ViaRewind-4.2.0.jar";
-          sha512 = "7f3a2a972a3fe45f9c16b48a2e2b08fca6aa70da77eb8e47644726f19a43dc24116c2f7e126434f9f9388fa1b987a014efe287e3980f773b6e261313e7e939b2";
-        };
+          # Offline mode
+          "plugins/limited-offline-mode/allowed-users.txt" =
+            config.sops.secrets."services/minecraft/proxy-allowed-users".path;
 
-        "plugins/voicechat-velocity-2.6.18.jar" = pkgs.fetchurl {
-          url = "https://cdn.modrinth.com/data/9eGKb6K1/versions/ES87t4lm/voicechat-velocity-2.6.18.jar";
-          sha512 = "ca8238c3f4d8c0f023912373f6dfe932961fcd83b061c70941b83cf29421d969c65d1771a4ebd7d1e5804057ae8fb92069fbc64a8e66668da119033e0e7ac3cf";
-        };
-        "plugins/voicechat/voicechat-proxy.properties" =
-          config.sops.secrets."services/minecraft/proxy-voicechat-properties".path;
-      };
-      jvmOpts = join " " [
-        "-Xms1G"
-        "-Xmx1G"
-        "-XX:+UseG1GC"
-        "-XX:G1HeapRegionSize=4M"
-        "-XX:+UnlockExperimentalVMOptions"
-        "-XX:+ParallelRefProcEnabled"
-        "-XX:+AlwaysPreTouch"
-        "-XX:MaxInlineLevel=15"
-        "-Dvelocity.packet-decode-logging=true"
-        "-Dvelocity.max-plugin-message-payload-size=1730517"
-      ];
+          # Geyser
+          "plugins/Geyser-Velocity/config.yml" =
+            config.sops.secrets."services/minecraft/proxy-geyser-config".path;
+          "plugins/floodgate/config.yml".value =
+            cfg.servers."favelasmp".files."config/floodgate/config.yml".value
+            // {
+              send-floodgate-data = true;
+            };
+
+          # Voicechat
+          "plugins/voicechat/voicechat-proxy.properties" =
+            config.sops.secrets."services/minecraft/proxy-voicechat-properties".path;
+        }
+        // mods.proxy;
       package = pkgs.velocityServers.velocity.override {
         url = "https://fill-data.papermc.io/v1/objects/0ec616020166465dacca3b790d3db2b246f8f7c13b3aaacaae60c825744a66e0/velocity-3.5.0-SNAPSHOT-605.jar";
         sha256 = "0ec616020166465dacca3b790d3db2b246f8f7c13b3aaacaae60c825744a66e0";
         jre_headless = pkgs.jdk25_headless;
       };
     };
-    "favelasmp" = let
-      modpack = inputs.favelasmp.packages.${pkgs.stdenv.hostPlatform.system}.modpack;
-      mcVersion = modpack.manifest.versions.minecraft;
-      fabricVersion = modpack.manifest.versions.fabric;
-    in rec {
+    "favelasmp" = rec {
       enable = true;
       enableReload = true;
       extraReload =
@@ -177,53 +161,14 @@ in {
       };
       managementSystem.systemd-socket.enable = true;
       symlinks =
-        collectFilesAt modpack "mods"
+        (collectFilesAt modpack "mods")
         // {
           "whitelist.json" =
             config.sops.secrets."services/minecraft/favelasmp-whitelist".path;
           "ops.json" =
             config.sops.secrets."services/minecraft/favelasmp-ops".path;
-          "mods/bluemap-5.22-fabric.jar" = pkgs.fetchurl {
-            url = "https://cdn.modrinth.com/data/swbUV1cr/versions/VTvifNPN/bluemap-5.22-fabric.jar";
-            sha512 = "ec597df7e974f1f28baa15325373442968c9643a157a6d2627cd5c36f8841c3023f2c08023d203bcfa7e0e51bce69d4623ba712babb84da73bd40f0e0c7f4dbd";
-          };
-          "mods/FabricProxy-Lite-2.12.0.jar" = pkgs.fetchurl {
-            url = "https://cdn.modrinth.com/data/8dI2tmqs/versions/CsEpiziv/FabricProxy-Lite-2.12.0.jar";
-            sha512 = "b479c3ed1fe83929cad40e5c925ae2702da879b88a0271a24266cd21ecc037953f347cbe61ac7b7334e087544ee2ce5bf1f041fc3e64f50474404ad564c146f7";
-          };
-          # "mods/Floodgate-Fabric-2.2.6-b63.jar" = pkgs.fetchurl {
-          #   url = "https://cdn.modrinth.com/data/bWrNNfkb/versions/fD4J9lnX/Floodgate-Fabric-2.2.6-b63.jar";
-          #   sha512 = "54874033236df688da15fd4dd7d2d99d002e8955cb2d788d5ba409d753eb17629f53a6e976992de8cca8c8dd3663c70b283da88b5a12d72cef9647d09e04ae62";
-          # };
-          "mods/git-pack-manager-fabric-26.1-5.3.0+fabric+26.1.jar" = pkgs.fetchurl {
-            url = "https://cdn.modrinth.com/data/PV38O99l/versions/pvJwDlA8/git-pack-manager-fabric-26.1-5.3.0%2Bfabric%2B26.1.jar";
-            sha512 = "9d0f0957f4d9c2e4cc102756327ae226adce500de9c05f2c9980a9bc27606f0c01a4e708c1694390440a4742f13129a36974bd07bdbe38c279a3396413489dfe";
-          };
-          "mods/mesh-lib-fabric-26.1-2.1.0+fabric+26.1.jar" = pkgs.fetchurl {
-            url = "https://cdn.modrinth.com/data/6HncyfPB/versions/rr511CLW/mesh-lib-fabric-26.1-2.1.0%2Bfabric%2B26.1.jar";
-            sha512 = "f361f7ec0bf64168ea80fd5da7e1652583a15939efa3374ba7cd275b5d4329792498ac57aef11d48f71082f57bf2504b2c828a6e8150d3de28f380dffbc2b15d";
-          };
-          "mods/monkeylib538-fabric-26.2-5.0.0+fabric+26.2.jar" = pkgs.fetchurl {
-            url = "https://cdn.modrinth.com/data/gYap5A8T/versions/LDdUWGZa/monkeylib538-fabric-26.2-5.0.0%2Bfabric%2B26.2.jar";
-            sha512 = "bb3219ff755c191b85220fd50645d2aa816b140062f7e04a4f7fb8930f20705de523e5dfb4e7e480d1585d3a7ad9613ad02b845c6306eaf8079ba98c2f6f44e1";
-          };
-          "mods/placeholder-api-3.1.0-beta.1+26.2.jar" = pkgs.fetchurl {
-            url = "https://cdn.modrinth.com/data/eXts2L7r/versions/NDqH16LT/placeholder-api-3.1.0-beta.1%2B26.2.jar";
-            sha512 = "07b6fc802559d54ec6577f6e2788926ef391d755206c2bfb0528280977885cae4bc0c517d8a53eb6f34092015ebe6c41210627d255aa6504662daefa8fb76397";
-          };
-          "mods/dcintegration-fabric-MC26.2-3.2.0.jar" = pkgs.fetchurl {
-            url = "https://cdn.modrinth.com/data/rbJ7eS5V/versions/ZZwadcBm/dcintegration-fabric-MC26.2-3.2.0.jar";
-            sha512 = "88f77aaf200e73dccc06bc94543f8c1a843715bb19d24ff5bc67506392f75d58ebde78e6edf29041f06a10e15cca16a0d125b56943c143bdab31f505f003b8a4";
-          };
-          "mods/voicechat-discord-fabric-26.1-3.2.0.jar" = pkgs.fetchurl {
-            url = "https://cdn.modrinth.com/data/S1jG5YV5/versions/ugN1Nbnv/voicechat-discord-fabric-26.1-3.2.0.jar";
-            sha512 = "62bac33228875475841834c9a72178333d3ccb336590436a2e2907eed3d112947e95bad9afff23f3fe9aa2fbb1e065ef7396c364b532c61526b07592aa45eff5";
-          };
-          "mods/unplugged_afk-v0.2.4-mc26.2.jar" = pkgs.fetchurl {
-            url = "https://cdn.modrinth.com/data/VlR3taCz/versions/xUjF6XFK/unplugged_afk-v0.2.4-mc26.2.jar?mr_download_reason=standalone";
-            hash = "sha256-dtRoqP9VnGxSfNkGRk/nSLKsaIzYA/xB1UsArx3xDQU=";
-          };
-        };
+        }
+        // mods.favelasmp;
       files = let
         createWebhook = {
           title,
@@ -368,21 +313,18 @@ in {
         environment
         ;
       symlinks =
-        (removeAttrs cfg.servers."favelasmp".symlinks [
-          "mods/bluemap-5.22-fabric.jar"
-          "mods/git-pack-manager-fabric-26.1-5.3.0+fabric+26.1.jar"
-          "mods/mesh-lib-fabric-26.1-2.1.0+fabric+26.1.jar"
-          "mods/monkeylib538-fabric-26.2-5.0.0+fabric+26.2.jar"
-          "mods/dcintegration-fabric-MC26.2-3.2.0.jar"
-          "mods/voicechat-discord-fabric-26.1-3.2.0.jar"
-          "mods/unplugged_afk-v0.2.4-mc26.2.jar"
-        ])
+        (collectFilesAt modpack "mods")
         // {
           "whitelist.json" =
             config.sops.secrets."services/minecraft/favelarpg-whitelist".path;
           "ops.json" =
             config.sops.secrets."services/minecraft/favelarpg-ops".path;
-        };
+          "mods/worldedit-mod-7.4.6.jar" = pkgs.fetchurl {
+            url = "https://cdn.modrinth.com/data/1u6JkXh5/versions/ByRNkO83/worldedit-mod-7.4.6.jar";
+            sha512 = "3bc4fbf2ee36746f54dc036283b3ded3f17fd91991eaa1ead76b0861aa902cd7ffbc0962db0065d8690e46d1c4890847ebe97ee0b4e36a979b41168c30586ee4";
+          };
+        }
+        // mods.favelarpg;
       files =
         cfg.servers."favelasmp".files
         // {
@@ -414,19 +356,30 @@ in {
           (join "\n")
         ];
       autoStart = false;
+      jvmOpts = join " " [
+        "-Xms2G"
+        "-Xmx2G"
+        "-XX:+UseG1GC"
+        "-XX:+UnlockExperimentalVMOptions"
+        "-XX:MaxGCPauseMillis=100"
+        "-XX:+DisableExplicitGC"
+        "-XX:TargetSurvivorRatio=90"
+        "-XX:G1NewSizePercent=50"
+        "-XX:G1MaxNewSizePercent=80"
+        "-XX:G1MixedGCLiveThresholdPercent=50"
+        "-XX:+AlwaysPreTouch"
+      ];
+      package = pkgs.fabricServers."fabric-${replaceStrings ["."] ["_"] mcVersion}".override {
+        jre_headless = pkgs.jdk25_headless;
+        loaderVersion = fabricVersion;
+      };
+      managementSystem.systemd-socket.enable = true;
       inherit
         (cfg.servers."favelasmp")
-        jvmOpts
-        package
-        managementSystem
         environment
         ;
       symlinks =
-        (removeAttrs cfg.servers."favelasmp".symlinks [
-          "mods/bluemap-5.22-fabric.jar"
-          "mods/dcintegration-fabric-MC26.2-3.2.0.jar"
-          "mods/voicechat-discord-fabric-26.1-3.2.0.jar"
-        ])
+        (collectFilesAt modpack "mods")
         // {
           "whitelist.json" =
             config.sops.secrets."services/minecraft/guzkei-whitelist".path;
@@ -759,6 +712,10 @@ in {
   nix.allowUnfreeList = [
     "minecraft-server"
     "minecraft-server-21.1.2"
+  ];
+
+  environment.systemPackages = [
+    inputs.nix-minecraft.packages.${pkgs.stdenv.hostPlatform.system}.nix-modrinth-prefetch
   ];
 
   sops.secrets = {
