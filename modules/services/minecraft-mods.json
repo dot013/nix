@@ -49,16 +49,16 @@
   },
   "proxy": {
     "plugins/ViaBackwards-5.12.4-SNAPSHOT.jar": {
-      "sha512": "0eede232274ec38ab2ffb56e85af12c0cd6cd52aff506f05dbba195855a6ba17c8969f89b7973143cf40c145896bae5ac3a660719c56a8626050a36de43aab9a",
-      "url": "https://cdn.modrinth.com/data/NpvuJQoq/versions/jt2i95GP/ViaBackwards-5.12.4-SNAPSHOT.jar"
+      "sha512": "dba5bcc42527f3dce6e227a7c6ebfa9d7e8e032b69fa6198cb52a6ad575b380d3c1a673fb564db5d2d9e26aedfe24a1bd1ecfb648747f4cda04c0db44a3ef8d4",
+      "url": "https://cdn.modrinth.com/data/NpvuJQoq/versions/i6SzUja7/ViaBackwards-5.12.4-SNAPSHOT.jar"
     },
     "plugins/ViaRewind-4.2.0.jar": {
       "sha512": "7f3a2a972a3fe45f9c16b48a2e2b08fca6aa70da77eb8e47644726f19a43dc24116c2f7e126434f9f9388fa1b987a014efe287e3980f773b6e261313e7e939b2",
       "url": "https://cdn.modrinth.com/data/TbHIxhx5/versions/EPLCoxMK/ViaRewind-4.2.0.jar"
     },
     "plugins/ViaVersion-5.12.4-SNAPSHOT.jar": {
-      "sha512": "bb0944e67ce0ba365e207d421f0f65340bc7384b3c777ebe3155d4a0d15913e97436a80fa6b6346508c143f6afbd36439495879eadf7f3d127a36c70893ed517",
-      "url": "https://cdn.modrinth.com/data/P1OZGk5p/versions/Dgx15pRs/ViaVersion-5.12.4-SNAPSHOT.jar"
+      "sha512": "c30e24593112e579317febca03254bcd51fca81a28456f92b4ab0234aa92913f6bfb50ad64cec797092876bf663c1f48197ba02249e1601f0b2a12d81b659a09",
+      "url": "https://cdn.modrinth.com/data/P1OZGk5p/versions/lYjmNQla/ViaVersion-5.12.4-SNAPSHOT.jar"
     },
     "plugins/geyserupdater-velocity.jar": {
       "sha512": "cad22e29664569bfd175832a85b39ea9e2f949af28a0420f1e7ca17d0dcb6917c3640e0fe87174309c1bdaa675b1ebb0383ee1a01dd5883f2f007758af3c6d89",
