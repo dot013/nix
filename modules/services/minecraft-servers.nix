@@ -348,7 +348,7 @@ in {
         white-list = true;
       };
     };
-    "halloween-rpg" = {
+    "favelarpg" = {
       enable = true;
       enableReload = true;
       extraReload =
@@ -356,7 +356,7 @@ in {
           "/whitelist reload"
           "/reload"
         ] [
-          (map (v: "echo '${v}' > ${cfg.runDir}/halloween-rpg.stdin"))
+          (map (v: "echo '${v}' > ${cfg.runDir}/favelarpg.stdin"))
           (join "\n")
         ];
       autoStart = false;
@@ -379,9 +379,9 @@ in {
         ])
         // {
           "whitelist.json" =
-            config.sops.secrets."services/minecraft/halloween-rpg-whitelist".path;
+            config.sops.secrets."services/minecraft/favelarpg-whitelist".path;
           "ops.json" =
-            config.sops.secrets."services/minecraft/halloween-rpg-ops".path;
+            config.sops.secrets."services/minecraft/favelarpg-ops".path;
         };
       files =
         cfg.servers."favelasmp".files
@@ -390,15 +390,15 @@ in {
             port = 24456;
           };
           "config/voicechat-discord.yml" =
-            config.sops.secrets."services/minecraft/halloween-rpg-voicechat-discord".path;
+            config.sops.secrets."services/minecraft/favelarpg-voicechat-discord".path;
         };
       serverProperties =
         cfg.servers."favelasmp".serverProperties
         // {
           maxPlayer = 7;
-          motd = "§k0§r Bem vindo a §6§lTerra do Corvos§r§k0§r";
-          server-ip = elemAt (splitString ":" velocityToml.servers.halloween-rpg) 0;
-          server-port = toInt (elemAt (splitString ":" velocityToml.servers.halloween-rpg) 1);
+          motd = "§k0§r Bem vindo a §6§lMinecraft RPG§r§k0§r do FavelaSMP";
+          server-ip = elemAt (splitString ":" velocityToml.servers.favelarpg) 0;
+          server-port = toInt (elemAt (splitString ":" velocityToml.servers.favelarpg) 1);
           require-resource-pack = false;
         };
     };
@@ -764,10 +764,10 @@ in {
     "services/minecraft/favelasmp-voicechat-discord".owner = config.services.minecraft-servers.user;
     "services/minecraft/favelasmp-whitelist".owner = config.services.minecraft-servers.user;
 
-    "services/minecraft/halloween-rpg-ops".owner = config.services.minecraft-servers.user;
-    "services/minecraft/halloween-rpg-voicechat-properties".owner = config.services.minecraft-servers.user;
-    "services/minecraft/halloween-rpg-voicechat-discord".owner = config.services.minecraft-servers.user;
-    "services/minecraft/halloween-rpg-whitelist".owner = config.services.minecraft-servers.user;
+    "services/minecraft/favelarpg-ops".owner = config.services.minecraft-servers.user;
+    "services/minecraft/favelarpg-voicechat-properties".owner = config.services.minecraft-servers.user;
+    "services/minecraft/favelarpg-voicechat-discord".owner = config.services.minecraft-servers.user;
+    "services/minecraft/favelarpg-whitelist".owner = config.services.minecraft-servers.user;
 
     "services/minecraft/guzkei-ops".owner = config.services.minecraft-servers.user;
     "services/minecraft/guzkei-whitelist".owner = config.services.minecraft-servers.user;
