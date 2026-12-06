@@ -14,7 +14,10 @@ with builtins; let
     fromJSON (readFile (pkgs.runCommand "from-yaml" {nativeBuildInputs = [pkgs.remarshal];}
         "remarshal -if yaml -i \"${drv}\" -of json -o \"$out\""));
 in {
-  imports = [inputs.nix-minecraft.nixosModules.minecraft-servers];
+  imports = [
+    inputs.nix-minecraft.nixosModules.minecraft-servers
+    inputs.playit.nixosModules.default
+  ];
 
   services.minecraft-servers.enable = true;
   services.minecraft-servers.eula = true;
@@ -61,8 +64,8 @@ in {
         "-XX:+ParallelRefProcEnabled"
         "-XX:+AlwaysPreTouch"
         "-XX:MaxInlineLevel=15"
-        "-Dvelocity.packet-decode-logging=true"
         "-Dvelocity.max-plugin-message-payload-size=1730517"
+        "-Dvelocity.packet-decode-logging=true"
       ];
       files = {
         "velocity.toml".value =
@@ -97,41 +100,42 @@ in {
             config.sops.secrets."services/minecraft/proxy-secret".path;
 
           # Whitelist
-          "plugins/global-whitelist/whitelist.json" =
-            config.sops.secrets."services/minecraft/favelasmp-whitelist".path;
           "plugins/global-whitelist/config.properties".value = {
             enforce-whitelist = true;
             white-list = true;
           };
+          "plugins/global-whitelist/whitelist.json" =
+            config.sops.secrets."services/minecraft/favelasmp-whitelist".path;
 
           # Offline mode
           "plugins/limited-offline-mode/allowed-users.txt" =
             config.sops.secrets."services/minecraft/proxy-allowed-users".path;
-
-          # Geyser
-          "plugins/Geyser-Velocity/config.yml" =
-            config.sops.secrets."services/minecraft/proxy-geyser-config".path;
-          "plugins/floodgate/config.yml".value =
-            cfg.servers."favelasmp".files."config/floodgate/config.yml".value
-            // {
-              send-floodgate-data = true;
-            };
-
-          # Voicechat
-          "plugins/voicechat/voicechat-proxy.properties" =
-            config.sops.secrets."services/minecraft/proxy-voicechat-properties".path;
-
-          # ViaVersion
-          "config/floodgate/config.yml".value =
-            (importYAML (pkgs.fetchurl {
-              url = "https://raw.githubusercontent.com/ViaVersion/ViaVersion/7a8f0c1e2be37855745823d276900a639a844468/common/src/main/resources/assets/viaversion/config.yml";
-              hash = "";
-            }))
-            // {
-              block-versions = ["1.20.5-1.20.6" "1.21-1.21.1" "1.21.2-1.21.3" "1.21.4"];
-            };
         }
         // mods.proxy;
+      files = {
+        # Geyser
+        "plugins/Geyser-Velocity/config.yml" =
+          config.sops.secrets."services/minecraft/proxy-geyser-config".path;
+        "plugins/floodgate/config.yml".value =
+          cfg.servers."favelasmp".files."config/floodgate/config.yml".value
+          // {
+            send-floodgate-data = true;
+          };
+
+        # Voicechat
+        "plugins/voicechat/voicechat-proxy.properties" =
+          config.sops.secrets."services/minecraft/proxy-voicechat-properties".path;
+
+        # ViaVersion
+        "plugins/viaversion/config.yml".value =
+          (importYAML (pkgs.fetchurl {
+            url = "https://raw.githubusercontent.com/ViaVersion/ViaVersion/7a8f0c1e2be37855745823d276900a639a844468/common/src/main/resources/assets/viaversion/config.yml";
+            hash = "sha256-UhBl4MvFQ0KC/Q/gmpgsKwyztLlCc7tajKDdLPPzBlw=";
+          }))
+          // {
+            block-versions = ["1.20.5-1.20.6" "1.21-1.21.1" "1.21.2-1.21.3" "1.21.4"];
+          };
+      };
       package = pkgs.velocityServers.velocity.override {
         jre_headless = pkgs.jdk25_headless;
       };
@@ -162,8 +166,6 @@ in {
         "-XX:G1MaxNewSizePercent=80"
         "-XX:G1MixedGCLiveThresholdPercent=50"
         "-XX:+AlwaysPreTouch"
-        "-Dvelocity.packet-decode-logging=true"
-        "-Dvelocity.max-plugin-message-payload-size=1730517"
       ];
       package = pkgs.fabricServers."fabric-${replaceStrings ["."] ["_"] mcVersion}".override {
         jre_headless = pkgs.jdk25_headless;
@@ -206,6 +208,7 @@ in {
       in
         collectFilesAt modpack "config"
         // {
+          # BlueMap
           "config/bluemap/core.conf" = {
             format = pkgs.formats.keyValue {};
             value = {
@@ -235,9 +238,12 @@ in {
               port = serverProperties.server-port + 101;
             };
           };
-          "config/FabricProxy-Lite.toml".value = {
-            hackOnlineMode = true;
-          };
+
+          # Proxy
+          "config/FabricProxy-Lite.toml" =
+            config.sops.secrets."services/minecraft/fabric-proxy-config".path;
+
+          # Floodgate
           "config/floodgate/config.yml".value =
             (importYAML (pkgs.fetchurl {
               url = "https://github.com/GeyserMC/Floodgate/raw/refs/heads/master/core/src/main/resources/config.yml";
@@ -257,6 +263,8 @@ in {
               metrics.enabled = false;
               config-version = 3;
             };
+
+          # Git pack manager
           "config/git-pack-manager/main.json" =
             config.sops.secrets."services/minecraft/favelasmp-pack-manager".path;
           "config/git-pack-manager/success_resourcepack_message.json".value = createWebhook {
@@ -274,17 +282,16 @@ in {
             httpPort = serverProperties.server-port + 100;
             exposedPort = 443;
           };
+
+          # Discord
           "config/Discord-Integration.toml" =
             config.sops.secrets."services/minecraft/favelasmp-discord".path;
+
+          # Voicechat
           "config/voicechat/voicechat-server.properties".value = {
             port = 24455;
           };
-          "config/voicechat-discord.yml" =
-            config.sops.secrets."services/minecraft/favelasmp-voicechat-discord".path;
         };
-      environment = {
-        FABRIC_PROXY_SECRET_FILE = config.sops.secrets."services/minecraft/proxy-secret".path;
-      };
       serverProperties = {
         allow-flight = true;
         broadcast-console-to-opts = true;
@@ -327,14 +334,11 @@ in {
         "-XX:G1MaxNewSizePercent=80"
         "-XX:G1MixedGCLiveThresholdPercent=50"
         "-XX:+AlwaysPreTouch"
-        "-Dvelocity.packet-decode-logging=true"
-        "-Dvelocity.max-plugin-message-payload-size=1730517"
       ];
       inherit
         (cfg.servers."favelasmp")
         package
         managementSystem
-        environment
         ;
       symlinks =
         (collectFilesAt modpack "mods")
@@ -355,8 +359,6 @@ in {
           "config/voicechat/voicechat-server.properties".value = {
             port = 24456;
           };
-          "config/voicechat-discord.yml" =
-            config.sops.secrets."services/minecraft/favelarpg-voicechat-discord".path;
         };
       serverProperties =
         cfg.servers."favelasmp".serverProperties
@@ -392,18 +394,12 @@ in {
         "-XX:G1MaxNewSizePercent=80"
         "-XX:G1MixedGCLiveThresholdPercent=50"
         "-XX:+AlwaysPreTouch"
-        "-Dvelocity.packet-decode-logging=true"
-        "-Dvelocity.max-plugin-message-payload-size=1730517"
       ];
       package = pkgs.fabricServers."fabric-${replaceStrings ["."] ["_"] mcVersion}".override {
         jre_headless = pkgs.jdk25_headless;
         loaderVersion = fabricVersion;
       };
       managementSystem.systemd-socket.enable = true;
-      inherit
-        (cfg.servers."favelasmp")
-        environment
-        ;
       symlinks =
         (collectFilesAt modpack "mods")
         // {
@@ -438,6 +434,10 @@ in {
     tellraw = msg: ''/tellraw @a ["",{"text":"\n"},{"text":"<FavelaSMP>","bold":true,"color":"gold"},{"text":" ${msg}"},{"text":".\n "}]'';
     tellraw_restart = c: t: ''/tellraw @a ["",{"text":"\n"},{"text":"<FavelaSMP>","bold":true,"color":"gold"},{"text":" O servidor irá reiniciar em "},{"text":"${t}","bold":true,"color":"${c}"},{"text":".\n "}]'';
   in {
+    "minecraft-server-proxy" = {
+      path = [pkgs.openssl];
+      environment = {LD_LIBRARY_PATH = makeLibraryPath [pkgs.openssl];};
+    };
     "minecraft-servers-restart-warning-10m" = {
       script = "echo '${tellraw_restart "yellow" "10 minutos"}' > ${cfg.runDir}/favelasmp.stdin";
       serviceConfig = {
@@ -597,83 +597,10 @@ in {
         PORT = toString (cfg.servers."favelasmp".serverProperties.server-port + 110);
       };
     };
-
-    playit = {
-      description = "Playit.gg agent";
-      wantedBy = ["multi-user.target"];
-      wants = ["network-online.target"];
-      after = ["network-online.target"];
-      environment = {
-        SECRET_PATH = "%d/secret";
-      };
-      serviceConfig = {
-        ExecStart = let
-          playit-agent = pkgs.callPackage (
-            {
-              fetchFromGitHub,
-              rustPlatform,
-              lib,
-              ...
-            }:
-              with lib;
-                rustPlatform.buildRustPackage rec {
-                  pname = "playit-agent";
-                  version = "0.17.1";
-
-                  src = cleanSource (fetchFromGitHub {
-                    owner = "playit-cloud";
-                    repo = "playit-agent";
-                    rev = "v${version}";
-                    hash = "sha256-kT7NLUcgGM/hxwK4PUDZ71PtYJqjR8i4yj/LhbXX1i0=";
-                  });
-                  cargoLock = {
-                    lockFile = "${src}/Cargo.lock";
-                  };
-
-                  strictDeps = true;
-                  # Requires internet access
-                  doCheck = false;
-
-                  meta = {
-                    description = "The playit program";
-                    license = licenses.bsd2;
-                    mainProgram = "playit-cli";
-                  };
-                }
-          ) {};
-        in ''${
-            lib.getExe playit-agent
-          } --stdout --secret_wait --secret_path "''${SECRET_PATH}" start'';
-        Restart = "on-failure";
-        StateDirectory = "playit";
-        LoadCredential = [
-          "secret:${config.sops.secrets."services/minecraft/playit-secret".path}"
-        ];
-        RestrictAddressFamilies = [
-          "AF_INET"
-          "AF_INET6"
-        ];
-        DeviceAllow = [""];
-        LockPersonality = true;
-        PrivateDevices = true;
-        PrivateTmp = true;
-        PrivateUsers = true;
-        DynamicUser = true;
-        ProtectKernelModules = true;
-        ProtectKernelTunables = true;
-        ProtectKernelLogs = true;
-        ProtectControlGroups = true;
-        ProtectSystem = "strict";
-        ProtectHome = "read-only";
-        RestrictSUIDSGID = true;
-        RestrictNamespaces = true;
-        RestrictRealtime = true;
-        ProtectClock = true;
-        NoNewPrivileges = true;
-        CapabilityBoundingSet = [];
-      };
-    };
   };
+
+  services.playit.enable = true;
+  services.playit.secretPath = config.sops.secrets."services/minecraft/playit-secret".path;
 
   services.caddy.virtualHosts."favelasmp.guz.one:80" = let
     meshLib = cfg.servers."favelasmp".files."config/mesh-lib/main.json".value;
@@ -723,7 +650,8 @@ in {
     '';
   };
 
-  networking.firewall.allowedUDPPorts = [24454 24455 19132 30066];
+  networking.firewall.allowedTCPPorts = [24454 24455 19132 19133 30066];
+  networking.firewall.allowedUDPPorts = [24454 24455 19132 19133 30066];
   networking.firewall.allowedUDPPortRanges = [
     {
       from = 50000;
@@ -744,27 +672,49 @@ in {
     inputs.nix-minecraft.packages.${pkgs.stdenv.hostPlatform.system}.nix-modrinth-prefetch
   ];
 
-  sops.secrets = {
-    "services/minecraft/discord-webhook" = {};
-    "services/minecraft/playit-secret" = {};
-    "services/minecraft/proxy-allowed-users".owner = config.services.minecraft-servers.user;
-    "services/minecraft/proxy-geyser-config".owner = config.services.minecraft-servers.user;
-    "services/minecraft/proxy-secret".owner = config.services.minecraft-servers.user;
-    "services/minecraft/proxy-voicechat-properties".owner = config.services.minecraft-servers.user;
-    "services/minecraft/favelasmp-discord".owner = config.services.minecraft-servers.user;
-    "services/minecraft/favelasmp-pack-manager".owner = config.services.minecraft-servers.user;
-    "services/minecraft/favelasmp-ops".owner = config.services.minecraft-servers.user;
-    "services/minecraft/favelasmp-voicechat-properties".owner = config.services.minecraft-servers.user;
-    "services/minecraft/favelasmp-voicechat-discord".owner = config.services.minecraft-servers.user;
-    "services/minecraft/favelasmp-whitelist".owner = config.services.minecraft-servers.user;
-
-    "services/minecraft/favelarpg-ops".owner = config.services.minecraft-servers.user;
-    "services/minecraft/favelarpg-voicechat-properties".owner = config.services.minecraft-servers.user;
-    "services/minecraft/favelarpg-voicechat-discord".owner = config.services.minecraft-servers.user;
-    "services/minecraft/favelarpg-whitelist".owner = config.services.minecraft-servers.user;
-
-    "services/minecraft/guzkei-ops".owner = config.services.minecraft-servers.user;
-    "services/minecraft/guzkei-whitelist".owner = config.services.minecraft-servers.user;
-    "services/minecraft/guzkei-pack-manager".owner = config.services.minecraft-servers.user;
-  };
+  sops.secrets = let
+    secretsToAttrs = server: secrets:
+      listToAttrs (map (n:
+        nameValuePair n {
+          owner = config.services.minecraft-servers.user;
+          restartUnits = ["minecraft-server-${server}.service"];
+        })
+      secrets);
+  in
+    {
+      "services/minecraft/discord-webhook" = {};
+      "services/minecraft/playit-secret" = {restartUnits = ["playit.service"];};
+      "services/minecraft/fabric-proxy-config" = {
+        owner = config.services.minecraft-servers.user;
+        restartUnits = [
+          "minecraft-server-favelasmp.service"
+          "minecraft-server-favelarpg.service"
+          "minecraft-server-guzkei.service"
+        ];
+      };
+    }
+    // (secretsToAttrs "proxy" [
+      "services/minecraft/proxy-allowed-users"
+      "services/minecraft/proxy-geyser-config"
+      "services/minecraft/proxy-secret"
+      "services/minecraft/proxy-voicechat-properties"
+    ])
+    // (secretsToAttrs "favelasmp" [
+      "services/minecraft/favelasmp-discord"
+      "services/minecraft/favelasmp-pack-manager"
+      "services/minecraft/favelasmp-ops"
+      "services/minecraft/favelasmp-voicechat-properties"
+      "services/minecraft/favelasmp-whitelist"
+    ])
+    // (secretsToAttrs "favelarpg" [
+      "services/minecraft/favelarpg-ops"
+      "services/minecraft/favelarpg-voicechat-properties"
+      "services/minecraft/favelarpg-voicechat-discord"
+      "services/minecraft/favelarpg-whitelist"
+    ])
+    // (secretsToAttrs "guzkei" [
+      "services/minecraft/guzkei-ops"
+      "services/minecraft/guzkei-whitelist"
+      "services/minecraft/guzkei-pack-manager"
+    ]);
 }

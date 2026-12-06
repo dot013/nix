@@ -4,6 +4,10 @@
       "sha512": "b479c3ed1fe83929cad40e5c925ae2702da879b88a0271a24266cd21ecc037953f347cbe61ac7b7334e087544ee2ce5bf1f041fc3e64f50474404ad564c146f7",
       "url": "https://cdn.modrinth.com/data/8dI2tmqs/versions/CsEpiziv/FabricProxy-Lite-2.12.0.jar"
     },
+    "mods/Floodgate-Fabric-2.2.7-b69.jar": {
+      "sha512": "9185fc96c0f301ee0867d83065c210277062ad3d1536e9d4231263fa32ed3223d008268c48de9e00f0e9a2240a2c45c438934d01efa40b1b523b0d072eb322d5",
+      "url": "https://cdn.modrinth.com/data/bWrNNfkb/versions/m9eO07Zi/Floodgate-Fabric-2.2.7-b69.jar"
+    },
     "mods/worldedit-mod-7.4.6.jar": {
       "sha512": "3bc4fbf2ee36746f54dc036283b3ded3f17fd91991eaa1ead76b0861aa902cd7ffbc0962db0065d8690e46d1c4890847ebe97ee0b4e36a979b41168c30586ee4",
       "url": "https://cdn.modrinth.com/data/1u6JkXh5/versions/ByRNkO83/worldedit-mod-7.4.6.jar"
@@ -14,6 +18,10 @@
       "sha512": "b479c3ed1fe83929cad40e5c925ae2702da879b88a0271a24266cd21ecc037953f347cbe61ac7b7334e087544ee2ce5bf1f041fc3e64f50474404ad564c146f7",
       "url": "https://cdn.modrinth.com/data/8dI2tmqs/versions/CsEpiziv/FabricProxy-Lite-2.12.0.jar"
     },
+    "mods/Floodgate-Fabric-2.2.7-b69.jar": {
+      "sha512": "9185fc96c0f301ee0867d83065c210277062ad3d1536e9d4231263fa32ed3223d008268c48de9e00f0e9a2240a2c45c438934d01efa40b1b523b0d072eb322d5",
+      "url": "https://cdn.modrinth.com/data/bWrNNfkb/versions/m9eO07Zi/Floodgate-Fabric-2.2.7-b69.jar"
+    },
     "mods/bluemap-5.30-fabric.jar": {
       "sha512": "f50dfd146e5ee74300cf3170ab6868e407cdcbe6804ca499680e749a966e34fe859e90f72e49efd8549c9dcb632df8506380e3746d5a00cfabd0c06a12e5271e",
       "url": "https://cdn.modrinth.com/data/swbUV1cr/versions/a0AceKdM/bluemap-5.30-fabric.jar"
@@ -21,22 +29,6 @@
     "mods/dcintegration-fabric-MC26.2-3.2.1.jar": {
       "sha512": "a12fac873120d5eff88c016516139a91089b36d88b7fab54e922615f4e083f63aee00ad7a3551085b38ffc9b8445bd94aa47b4654db8e4616d267c734136f1f9",
       "url": "https://cdn.modrinth.com/data/rbJ7eS5V/versions/AzljeO7W/dcintegration-fabric-MC26.2-3.2.1.jar"
-    },
-    "mods/git-pack-manager-fabric-26.1-5.3.3+fabric+26.1.jar": {
-      "sha512": "4221bc6adddb31e7894d2bdbfc6d13f336ca10d4ac8439402e7d89007027ee9da2458924709043bcc9b5beebd526bc4ed34cae284718634be79e9c5a90b35f0c",
-      "url": "https://cdn.modrinth.com/data/PV38O99l/versions/tM6BDxTb/git-pack-manager-fabric-26.1-5.3.3%2Bfabric%2B26.1.jar"
-    },
-    "mods/mesh-lib-fabric-26.1-2.1.2+fabric+26.1.jar": {
-      "sha512": "66c0ab2df1b4dc1b4c1bf836825e674698f27526702e223cfe859e92ef41b313eae82546430453ffc55b97923f66f853888c7a07728d2a2eb572a9c9219a2d61",
-      "url": "https://cdn.modrinth.com/data/6HncyfPB/versions/aWgdEICW/mesh-lib-fabric-26.1-2.1.2%2Bfabric%2B26.1.jar"
-    },
-    "mods/monkeylib538-fabric-26.2-5.5.0+fabric+26.2.jar": {
-      "sha512": "c5bb74f983e751a3d4e74eee7da74f78c69ea612a1fa0f742b2f3ec8e682462537fbe052512307d243ec2fc25933329f474e0a21231228ab9b1b11e608f15ce2",
-      "url": "https://cdn.modrinth.com/data/gYap5A8T/versions/gdy6bg3D/monkeylib538-fabric-26.2-5.5.0%2Bfabric%2B26.2.jar"
-    },
-    "mods/placeholder-api-3.2.0+26.3.jar": {
-      "sha512": "eb2bb31e51068aad2581b7864ea7b11b1209ba1c2b27551cd5837d9b312b818b73bb47c06374b46b99b73401c62c6b6c115f702c55aed6afd467ad8ad6448de4",
-      "url": "https://cdn.modrinth.com/data/eXts2L7r/versions/lXytLqWj/placeholder-api-3.2.0%2B26.3.jar"
     },
     "mods/unplugged_afk-v0.2.6-mc26.3.jar": {
       "sha512": "bb722940624f4434e454997f611a70bed4cda55cf379de7c21742e129c94af7190ca52ea2ef14c418e58b363358d225dcb7b3f33cf42f5c9d2ddd53e63188282",

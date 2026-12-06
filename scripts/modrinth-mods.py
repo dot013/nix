@@ -51,6 +51,7 @@ SETS = {
         "prefix": "mods",
         "mods": [
             "8dI2tmqs", # FabricProxy-Lite
+            "bWrNNfkb", # Floodgate
             "swbUV1cr", # bluemap
             "rbJ7eS5V", # dcintegration
             "S1jG5YV5", # voicechat-discord
@@ -66,6 +67,7 @@ SETS = {
         "prefix": "mods",
         "mods": [
             "8dI2tmqs", # FabricProxy-Lite
+            "bWrNNfkb", # Floodgate
             "1u6JkXh5", # WorldEdit
         ],
     },

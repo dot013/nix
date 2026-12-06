@@ -68,6 +68,8 @@ with lib; {
     flake = "/home/guz/Projects/dot013-nix";
   };
 
+  programs.nix-ld.enable = true;
+
   # Networking
   networking.hostName = "battleship";
   networking.networkmanager.enable = true;

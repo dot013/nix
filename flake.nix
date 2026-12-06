@@ -50,13 +50,9 @@
       url = "github:infinidoge/nix-minecraft";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    geysermc-velocity = {
-      url = "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/velocity";
-      flake = false;
-    };
-    floodgate-velocity = {
-      url = "https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/velocity";
-      flake = false;
+    playit = {
+      url = "github:pedorich-n/playit-nixos-module";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     neovim.url = "git+https://code.capytal.cc/dot013/nvim";
@@ -319,7 +315,6 @@
       pixel-linux-cursor = callPackage ./packages/pixel-linux-cursor.nix {};
       pixora-icons = callPackage ./packages/pixora-icons.nix {};
       infiltrator = self.nixosConfigurations."infiltrator".config.system.build.isoImage;
-      playit-agent = callPackage ./packages/playit-agent.nix {};
       images = {
         nix-runner = callPackage ./packages/images/nix-runner.nix {nixSrc = inputs.nix;};
       };
