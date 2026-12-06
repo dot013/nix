@@ -52,6 +52,7 @@ SETS = {
         "mods": [
             "8dI2tmqs", # FabricProxy-Lite
             "bWrNNfkb", # Floodgate
+            "29nX8CUQ", # Bedrock Simple Voice
             "swbUV1cr", # bluemap
             "rbJ7eS5V", # dcintegration
             "S1jG5YV5", # voicechat-discord
@@ -68,6 +69,7 @@ SETS = {
         "mods": [
             "8dI2tmqs", # FabricProxy-Lite
             "bWrNNfkb", # Floodgate
+            "29nX8CUQ", # Bedrock Simple Voice
             "1u6JkXh5", # WorldEdit
         ],
     },
@@ -79,6 +81,7 @@ SETS = {
             "aKrMZ5cC", # global-whitelist
             "cyWe0UpE", # limited-offline-mode
             "GOBGotbW", # Geyser and Floodgate auto uploader
+            "29nX8CUQ", # Bedrock Simple Voice
             "P1OZGk5p", # ViaVersion
             "NpvuJQoq", # ViaBackwards
             "TbHIxhx5", # ViaRewind

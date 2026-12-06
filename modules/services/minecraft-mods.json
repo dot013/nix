@@ -1,5 +1,9 @@
 {
   "favelarpg": {
+    "mods/BedrockSimpleVoice-Fabric-MC26.3-0.3.0.jar": {
+      "sha512": "ee7a91b4d7be8e5933be289a36fa398773050bb2928014ae39615828dd3485fb25fc0ebd7ee00b5506b86dd22f4db1e0846923ddf68558a9d39ddf909f0797a8",
+      "url": "https://cdn.modrinth.com/data/29nX8CUQ/versions/Afbm2zBO/BedrockSimpleVoice-Fabric-MC26.3-0.3.0.jar"
+    },
     "mods/FabricProxy-Lite-2.12.0.jar": {
       "sha512": "b479c3ed1fe83929cad40e5c925ae2702da879b88a0271a24266cd21ecc037953f347cbe61ac7b7334e087544ee2ce5bf1f041fc3e64f50474404ad564c146f7",
       "url": "https://cdn.modrinth.com/data/8dI2tmqs/versions/CsEpiziv/FabricProxy-Lite-2.12.0.jar"
@@ -14,6 +18,10 @@
     }
   },
   "favelasmp": {
+    "mods/BedrockSimpleVoice-Fabric-MC26.3-0.3.0.jar": {
+      "sha512": "ee7a91b4d7be8e5933be289a36fa398773050bb2928014ae39615828dd3485fb25fc0ebd7ee00b5506b86dd22f4db1e0846923ddf68558a9d39ddf909f0797a8",
+      "url": "https://cdn.modrinth.com/data/29nX8CUQ/versions/Afbm2zBO/BedrockSimpleVoice-Fabric-MC26.3-0.3.0.jar"
+    },
     "mods/FabricProxy-Lite-2.12.0.jar": {
       "sha512": "b479c3ed1fe83929cad40e5c925ae2702da879b88a0271a24266cd21ecc037953f347cbe61ac7b7334e087544ee2ce5bf1f041fc3e64f50474404ad564c146f7",
       "url": "https://cdn.modrinth.com/data/8dI2tmqs/versions/CsEpiziv/FabricProxy-Lite-2.12.0.jar"
@@ -30,6 +38,22 @@
       "sha512": "a12fac873120d5eff88c016516139a91089b36d88b7fab54e922615f4e083f63aee00ad7a3551085b38ffc9b8445bd94aa47b4654db8e4616d267c734136f1f9",
       "url": "https://cdn.modrinth.com/data/rbJ7eS5V/versions/AzljeO7W/dcintegration-fabric-MC26.2-3.2.1.jar"
     },
+    "mods/git-pack-manager-fabric-26.1-5.3.3+fabric+26.1.jar": {
+      "sha512": "4221bc6adddb31e7894d2bdbfc6d13f336ca10d4ac8439402e7d89007027ee9da2458924709043bcc9b5beebd526bc4ed34cae284718634be79e9c5a90b35f0c",
+      "url": "https://cdn.modrinth.com/data/PV38O99l/versions/tM6BDxTb/git-pack-manager-fabric-26.1-5.3.3%2Bfabric%2B26.1.jar"
+    },
+    "mods/mesh-lib-fabric-26.1-2.1.2+fabric+26.1.jar": {
+      "sha512": "66c0ab2df1b4dc1b4c1bf836825e674698f27526702e223cfe859e92ef41b313eae82546430453ffc55b97923f66f853888c7a07728d2a2eb572a9c9219a2d61",
+      "url": "https://cdn.modrinth.com/data/6HncyfPB/versions/aWgdEICW/mesh-lib-fabric-26.1-2.1.2%2Bfabric%2B26.1.jar"
+    },
+    "mods/monkeylib538-fabric-26.2-5.5.0+fabric+26.2.jar": {
+      "sha512": "c5bb74f983e751a3d4e74eee7da74f78c69ea612a1fa0f742b2f3ec8e682462537fbe052512307d243ec2fc25933329f474e0a21231228ab9b1b11e608f15ce2",
+      "url": "https://cdn.modrinth.com/data/gYap5A8T/versions/gdy6bg3D/monkeylib538-fabric-26.2-5.5.0%2Bfabric%2B26.2.jar"
+    },
+    "mods/placeholder-api-3.2.0+26.3.jar": {
+      "sha512": "eb2bb31e51068aad2581b7864ea7b11b1209ba1c2b27551cd5837d9b312b818b73bb47c06374b46b99b73401c62c6b6c115f702c55aed6afd467ad8ad6448de4",
+      "url": "https://cdn.modrinth.com/data/eXts2L7r/versions/lXytLqWj/placeholder-api-3.2.0%2B26.3.jar"
+    },
     "mods/unplugged_afk-v0.2.6-mc26.3.jar": {
       "sha512": "bb722940624f4434e454997f611a70bed4cda55cf379de7c21742e129c94af7190ca52ea2ef14c418e58b363358d225dcb7b3f33cf42f5c9d2ddd53e63188282",
       "url": "https://cdn.modrinth.com/data/VlR3taCz/versions/zxEWidsQ/unplugged_afk-v0.2.6-mc26.3.jar"
@@ -40,6 +64,10 @@
     }
   },
   "proxy": {
+    "plugins/BedrockSimpleVoice-Velocity-0.3.0.jar": {
+      "sha512": "20474ff1671d5d1016888188e3d9d58779821c52cf54c1d64eb3c408fbc5dfaa1162faabde123235223984d23ac2ed3781aeefac86ab194d5d4f30601f073ee0",
+      "url": "https://cdn.modrinth.com/data/29nX8CUQ/versions/J3ZojHMa/BedrockSimpleVoice-Velocity-0.3.0.jar"
+    },
     "plugins/ViaBackwards-5.12.4-SNAPSHOT.jar": {
       "sha512": "dba5bcc42527f3dce6e227a7c6ebfa9d7e8e032b69fa6198cb52a6ad575b380d3c1a673fb564db5d2d9e26aedfe24a1bd1ecfb648747f4cda04c0db44a3ef8d4",
       "url": "https://cdn.modrinth.com/data/NpvuJQoq/versions/i6SzUja7/ViaBackwards-5.12.4-SNAPSHOT.jar"

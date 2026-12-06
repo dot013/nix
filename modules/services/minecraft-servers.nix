@@ -126,6 +126,9 @@ in {
         "plugins/voicechat/voicechat-proxy.properties" =
           config.sops.secrets."services/minecraft/proxy-voicechat-properties".path;
 
+        "plugins/bedrocksimplevoice/config.yaml" =
+          config.sops.secrets."services/minecraft/proxy-bsv-config".path;
+
         # ViaVersion
         "plugins/viaversion/config.yml".value =
           (importYAML (pkgs.fetchurl {
@@ -243,6 +246,10 @@ in {
           "config/FabricProxy-Lite.toml" =
             config.sops.secrets."services/minecraft/fabric-proxy-config".path;
 
+          # Bedrock Simple Voice
+          "config/BedrockSimpleVoice/config.json" =
+            config.sops.secrets."services/minecraft/favelasmp-bsv-config".path;
+
           # Floodgate
           "config/floodgate/config.yml".value =
             (importYAML (pkgs.fetchurl {
@@ -359,6 +366,8 @@ in {
           "config/voicechat/voicechat-server.properties".value = {
             port = 24456;
           };
+          "config/BedrockSimpleVoice/config.json" =
+            config.sops.secrets."services/minecraft/favelarpg-bsv-config".path;
         };
       serverProperties =
         cfg.servers."favelasmp".serverProperties
@@ -698,6 +707,7 @@ in {
       "services/minecraft/proxy-geyser-config"
       "services/minecraft/proxy-secret"
       "services/minecraft/proxy-voicechat-properties"
+      "services/minecraft/proxy-bsv-config"
     ])
     // (secretsToAttrs "favelasmp" [
       "services/minecraft/favelasmp-discord"
@@ -705,12 +715,13 @@ in {
       "services/minecraft/favelasmp-ops"
       "services/minecraft/favelasmp-voicechat-properties"
       "services/minecraft/favelasmp-whitelist"
+      "services/minecraft/favelasmp-bsv-config"
     ])
     // (secretsToAttrs "favelarpg" [
       "services/minecraft/favelarpg-ops"
       "services/minecraft/favelarpg-voicechat-properties"
-      "services/minecraft/favelarpg-voicechat-discord"
       "services/minecraft/favelarpg-whitelist"
+      "services/minecraft/favelarpg-bsv-config"
     ])
     // (secretsToAttrs "guzkei" [
       "services/minecraft/guzkei-ops"
