@@ -121,6 +121,8 @@ in {
           // {
             send-floodgate-data = true;
           };
+        "plugins/geyserpacksync/config.yml" =
+          config.sops.secrets."services/minecraft/proxy-geyser-packsync".path;
 
         # Voicechat
         "plugins/voicechat/voicechat-proxy.properties" =
@@ -714,6 +716,7 @@ in {
     // (secretsToAttrs "proxy" [
       "services/minecraft/proxy-allowed-users"
       "services/minecraft/proxy-geyser-config"
+      "services/minecraft/proxy-geyser-packsync"
       "services/minecraft/proxy-secret"
       "services/minecraft/proxy-voicechat-properties"
       "services/minecraft/proxy-bsv-config"

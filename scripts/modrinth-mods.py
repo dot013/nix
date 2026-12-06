@@ -83,6 +83,7 @@ SETS = {
             "cyWe0UpE", # limited-offline-mode
             "GOBGotbW", # Geyser and Floodgate auto uploader
             "29nX8CUQ", # Bedrock Simple Voice
+            "EBqEP7Kk", # GeyserPackSync
             "G2AvD9yv", # AutoViaUpdater
             "9eGKb6K1", # voicechat-velocity
         ],
