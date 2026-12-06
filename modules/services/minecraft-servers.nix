@@ -324,6 +324,7 @@ in {
         pipe [
           "/whitelist reload"
           "/reload"
+          "/resourcePackManager reload"
         ] [
           (map (v: "echo '${v}' > ${cfg.runDir}/favelarpg.stdin"))
           (join "\n")
@@ -368,6 +369,14 @@ in {
           };
           "config/BedrockSimpleVoice/config.json" =
             config.sops.secrets."services/minecraft/favelarpg-bsv-config".path;
+          "config/server-resource-pack-manager.json".value = {
+            autoSend = true;
+            promptMessage = "Esse servidor tem uma resourcepack customizada necessária.";
+            required = true;
+            resourcePacks = [
+              "https://cdn.modrinth.com/data/LSmohupN/versions/xiwrkYeI/Ashen_16x.zip"
+            ];
+          };
         };
       serverProperties =
         cfg.servers."favelasmp".serverProperties

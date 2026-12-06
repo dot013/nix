@@ -70,6 +70,7 @@ SETS = {
             "8dI2tmqs", # FabricProxy-Lite
             "bWrNNfkb", # Floodgate
             "29nX8CUQ", # Bedrock Simple Voice
+            "vCtds5od", # Server ResourcePack Manager
             "1u6JkXh5", # WorldEdit
         ],
     },

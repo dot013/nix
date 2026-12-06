@@ -12,6 +12,10 @@
       "sha512": "9185fc96c0f301ee0867d83065c210277062ad3d1536e9d4231263fa32ed3223d008268c48de9e00f0e9a2240a2c45c438934d01efa40b1b523b0d072eb322d5",
       "url": "https://cdn.modrinth.com/data/bWrNNfkb/versions/m9eO07Zi/Floodgate-Fabric-2.2.7-b69.jar"
     },
+    "mods/server-resourcepack-manager-1.2.0.jar": {
+      "sha512": "298dfd4cc424c316b29f408556aa8216aae42e47c3503e6722cc756b7caa118e5ea4054fad4c27b30450ccad384ed48dd4fd48956e27a584fe669b4bc954a65e",
+      "url": "https://cdn.modrinth.com/data/vCtds5od/versions/QHGXOarO/server-resourcepack-manager-1.2.0.jar"
+    },
     "mods/worldedit-mod-7.4.6.jar": {
       "sha512": "3bc4fbf2ee36746f54dc036283b3ded3f17fd91991eaa1ead76b0861aa902cd7ffbc0962db0065d8690e46d1c4890847ebe97ee0b4e36a979b41168c30586ee4",
       "url": "https://cdn.modrinth.com/data/1u6JkXh5/versions/ByRNkO83/worldedit-mod-7.4.6.jar"
@@ -71,6 +75,10 @@
     "plugins/BedrockSimpleVoice-Velocity-0.3.0.jar": {
       "sha512": "20474ff1671d5d1016888188e3d9d58779821c52cf54c1d64eb3c408fbc5dfaa1162faabde123235223984d23ac2ed3781aeefac86ab194d5d4f30601f073ee0",
       "url": "https://cdn.modrinth.com/data/29nX8CUQ/versions/J3ZojHMa/BedrockSimpleVoice-Velocity-0.3.0.jar"
+    },
+    "plugins/geyserpacksync-velocity-2.0-SNAPSHOT.jar": {
+      "sha512": "f90390713933ccabfbd2dd45fae2bc095351764e5843340d18523bcb1fac28fdfc16e05f17303b183674de83bafa2458550ba6ff7cc9e07bf1d59c86c671c38a",
+      "url": "https://cdn.modrinth.com/data/EBqEP7Kk/versions/HORFCWmh/geyserpacksync-velocity-2.0-SNAPSHOT.jar"
     },
     "plugins/geyserupdater-velocity.jar": {
       "sha512": "cad22e29664569bfd175832a85b39ea9e2f949af28a0420f1e7ca17d0dcb6917c3640e0fe87174309c1bdaa675b1ebb0383ee1a01dd5883f2f007758af3c6d89",
