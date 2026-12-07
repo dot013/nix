@@ -315,6 +315,7 @@
       pixel-linux-cursor = callPackage ./packages/pixel-linux-cursor.nix {};
       pixora-icons = callPackage ./packages/pixora-icons.nix {};
       infiltrator = self.nixosConfigurations."infiltrator".config.system.build.isoImage;
+      geysermc-thunder = callPackage ./packages/thunder.nix {};
       images = {
         nix-runner = callPackage ./packages/images/nix-runner.nix {nixSrc = inputs.nix;};
       };
