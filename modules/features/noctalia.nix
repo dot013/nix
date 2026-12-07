@@ -75,6 +75,11 @@
           services.kdeconnect.enable = true;
           services.kdeconnect.indicator = true;
 
+          xdg.configFile = {
+            "gtk-3.0/gtk.css".force = true;
+            "gtk-4.0/gtk.css".force = true;
+          };
+
           programs.umbriel.enable = true;
           programs.umbriel.settings = let
             noctalia = getExe config.programs.noctalia.package;
