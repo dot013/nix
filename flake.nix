@@ -275,7 +275,7 @@
         gaming = (import ./modules/features/gaming.nix).nixos;
         gnome = (import ./modules/features/gnome.nix).nixos;
         gnome-tiling = (import ./modules/features/gnome-tiling.nix).nixos;
-        noctalia = (import ./modules/features/noctalia.nix).nixos;
+        noctalia = (import ./modules/features/noctalia).nixos;
         locale-brazil = ./modules/features/locale-brazil.nix;
         obsidian = (import ./modules/features/obsidian).nixos;
         qmk-keyboard = ./modules/features/qmk-keyboard.nix;
@@ -294,7 +294,7 @@
         gnome = (import ./modules/features/gnome.nix).homeManager;
         gnome-tiling = (import ./modules/features/gnome-tiling.nix).homeManager;
         media = (import ./modules/features/media.nix).homeManager;
-        noctalia = (import ./modules/features/noctalia.nix).homeManager;
+        noctalia = (import ./modules/features/noctalia).homeManager;
         minecraft = ./modules/features/minecraft.nix;
         obsidian = (import ./modules/features/obsidian).homeManager;
         vesktop = ./modules/features/vesktop.nix;

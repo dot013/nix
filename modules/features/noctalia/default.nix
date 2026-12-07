@@ -1,49 +1,111 @@
 {
-  nixos = {inputs, ...}: {
-    imports = [
-      inputs.umbriel.nixosModules.default
-    ];
+  nixos = {
+    config,
+    pkgs,
+    inputs,
+    lib,
+    ...
+  }:
+    with lib; {
+      imports = [
+        inputs.umbriel.nixosModules.default
+      ];
 
-    programs.umbriel.enable = true;
+      programs.umbriel.enable = true;
 
-    services.gvfs.enable = true;
+      services.displayManager.sddm = {
+        enable = true;
+        package = pkgs.kdePackages.sddm;
+        extraPackages = with pkgs; [
+          kdePackages.qtmultimedia # Required for video backgrounds/audio
+        ];
+        wayland.enable = true;
+        theme = "sddm-astronaut-theme";
+      };
 
-    security.rtkit.enable = true;
-    services.pipewire = {
-      enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
-      wireplumber.enable = true;
+      environment.systemPackages = [
+        ((pkgs.sddm-astronaut.override {
+            embeddedTheme = "japanese_aesthetic"; # or any other theme
+            themeConfig = with config.lib.stylix.colors.withHashtag; (mapAttrs (_: v: toString v) {
+              Font = "Fira Code";
+              FontSize = 12;
+              HourFormat = "HH:mm";
+              HeaderTextColor = base05;
+              DateTextColor = base05;
+              TimeTextColor = base05;
+              RoundCorners = 0;
+              Background = "Backgrounds/custom.png";
+            });
+          }).overrideAttrs
+          (oldAttrs: {
+            # Optional: Inject custom background image
+            installPhase = let
+              baseDir = "$out/share/sddm/themes/sddm-astronaut-theme";
+            in
+              oldAttrs.installPhase
+              + ''
+                chmod u+w ${baseDir}/Backgrounds/
+                cp ${../../../static/login.png} ${baseDir}/Backgrounds/custom.png
 
-      # Work around a PipeWire 1.6.6 crash in libpipewire-module-x11-bell:
-      # it opens $DISPLAY (XWayland) and segfaults in
-      # x11_io_error_exit_handler when that X connection dies.
-      extraConfig.pipewire = {
-        "20-disable-x11-bell" = {
-          "context.properties" = {
-            "module.x11.bell" = false;
+                chmod u+w ${baseDir}/Assets/
+                rm ${baseDir}/Assets/Hibernate.svg
+                cp ${./pixelarticons-minus-box-sharp.svg} ${baseDir}/Assets/Hibernate.svg
+                rm ${baseDir}/Assets/Reboot.svg
+                cp ${./pixelarticons-toke-square-sharp.svg} ${baseDir}/Assets/Reboot.svg
+                rm ${baseDir}/Assets/Shutdown.svg
+                cp ${./pixelarticons-square-power-sharp.svg} ${baseDir}/Assets/Shutdown.svg
+                rm ${baseDir}/Assets/Suspend.svg
+                cp ${./pixelarticons-square-chevron-down-sharp.svg} ${baseDir}/Assets/Suspend.svg
+
+                rm ${baseDir}/Assets/User.svg
+                cp ${./pixelarticons-user.svg} ${baseDir}/Assets/User.svg
+
+                rm ${baseDir}/Assets/Password.svg
+                cp ${./pixelarticons-eye.svg} ${baseDir}/Assets/Password.svg
+                rm ${baseDir}/Assets/Password2.svg
+                cp ${./pixelarticons-eye-off.svg} ${baseDir}/Assets/Password2.svg
+              '';
+          }))
+      ];
+
+      services.gvfs.enable = true;
+
+      security.rtkit.enable = true;
+      services.pipewire = {
+        enable = true;
+        alsa.enable = true;
+        alsa.support32Bit = true;
+        pulse.enable = true;
+        wireplumber.enable = true;
+
+        # Work around a PipeWire 1.6.6 crash in libpipewire-module-x11-bell:
+        # it opens $DISPLAY (XWayland) and segfaults in
+        # x11_io_error_exit_handler when that X connection dies.
+        extraConfig.pipewire = {
+          "20-disable-x11-bell" = {
+            "context.properties" = {
+              "module.x11.bell" = false;
+            };
           };
         };
       };
+
+      security.polkit.enable = true;
+      security.polkit.extraConfig = ''
+        polkit.addRule(function(action, subject) {
+          if (subject.isInGroup("wheel"))
+            return polkit.Result.YES;
+        });
+      '';
+
+      sops.secrets = {
+        "features/noctalia/home_nextcloud/password" = {owner = "guz";};
+      };
+
+      environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+      xdg.icons.enable = true;
     };
-
-    security.polkit.enable = true;
-    security.polkit.extraConfig = ''
-      polkit.addRule(function(action, subject) {
-        if (subject.isInGroup("wheel"))
-          return polkit.Result.YES;
-      });
-    '';
-
-    sops.secrets = {
-      "features/noctalia/home_nextcloud/password" = {owner = "guz";};
-    };
-
-    environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
-    xdg.icons.enable = true;
-  };
   homeManager = {
     config,
     osConfig,
@@ -396,7 +458,7 @@
           programs.fastfetch.settings = {
             logo = {
               type = "file";
-              source = "${../../static/guz.txt}";
+              source = "${../../../static/guz.txt}";
               padding.top = 2;
               padding.left = 2;
               color."1" = "white";

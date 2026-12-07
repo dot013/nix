@@ -1,6 +1,7 @@
 {pkgs, ...}: {
   fonts.packages = with pkgs; [
     google-fonts
+    adwaita-fonts
     nerd-fonts.fira-code
     (stdenv.mkDerivation rec {
       name = "Cal Sans";

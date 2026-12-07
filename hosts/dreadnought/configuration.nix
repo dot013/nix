@@ -17,15 +17,12 @@
     self.nixosModules.features.flatpak
     self.nixosModules.features.fonts
     self.nixosModules.features.gaming
-    # self.nixosModules.features.gnome-tiling
     self.nixosModules.features.locale-brazil
     self.nixosModules.features.media
     self.nixosModules.features.noctalia
     self.nixosModules.features.obsidian
-    # self.nixosModules.features.plymouth
     self.nixosModules.features.preservation
     self.nixosModules.features.qmk-keyboard
-    self.nixosModules.features.sddm
     self.nixosModules.features.tailscale
   ];
 
@@ -37,7 +34,6 @@
       self.homeManagerModules.features.devkit
       self.homeManagerModules.features.flatpak
       self.homeManagerModules.features.gaming
-      # self.homeManagerModules.features.gnome-tiling
       self.homeManagerModules.features.media
       self.homeManagerModules.features.minecraft
       self.homeManagerModules.features.noctalia

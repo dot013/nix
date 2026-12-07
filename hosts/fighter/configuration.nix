@@ -14,15 +14,12 @@
     self.nixosModules.features.devkit
     self.nixosModules.features.flatpak
     self.nixosModules.features.fonts
-    self.nixosModules.features.gnome
     self.nixosModules.features.noctalia
     self.nixosModules.features.locale-brazil
     self.nixosModules.features.media
     self.nixosModules.features.obsidian
-    # self.nixosModules.features.plymouth
     self.nixosModules.features.preservation
     self.nixosModules.features.qmk-keyboard
-    self.nixosModules.features.sddm
     self.nixosModules.features.tailscale
   ];
 
@@ -31,8 +28,6 @@
     imports = [
       self.homeManagerModules.features.devkit
       self.homeManagerModules.features.flatpak
-      # self.homeManagerModules.features.gnome
-      # self.homeManagerModules.features.gnome-tiling
       self.homeManagerModules.features.noctalia
       self.homeManagerModules.features.media
       self.homeManagerModules.features.obsidian
