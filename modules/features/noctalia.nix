@@ -14,6 +14,18 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
+      wireplumber.enable = true;
+
+      # Work around a PipeWire 1.6.6 crash in libpipewire-module-x11-bell:
+      # it opens $DISPLAY (XWayland) and segfaults in
+      # x11_io_error_exit_handler when that X connection dies.
+      extraConfig.pipewire = {
+        "20-disable-x11-bell" = {
+          "context.properties" = {
+            "module.x11.bell" = false;
+          };
+        };
+      };
     };
 
     security.polkit.enable = true;
