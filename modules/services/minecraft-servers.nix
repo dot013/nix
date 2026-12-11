@@ -110,6 +110,27 @@ in {
           # Offline mode
           "plugins/limited-offline-mode/allowed-users.txt" =
             config.sops.secrets."services/minecraft/proxy-allowed-users".path;
+
+          # Autoserver
+          "plugins/autoserver/config.toml".value = let
+            systemctl = getExe' pkgs.systemd "systemctl";
+          in {
+            checkForUpdates = false;
+            messages = {
+              prefix = "[Favela Network]";
+              starting = "O servidor irá automaticamente abrir, aguarde um pouco.";
+              failed = "Um error aconteceu enquanto o servidor estava sendo aberto, contate um admin.";
+              notify = "Servidor aberto, você será conectado automaticamente em alguns segundos.";
+            };
+            servers.favelarpg = {
+              startupDelay = 10;
+              shutdownDelay = 10;
+              start = "/run/wrappers/bin/sudo ${systemctl} start minecraft-server-favelarpg";
+              stop = "/run/wrappers/bin/sudo ${systemctl} stop minecraft-server-favelarpg";
+              remote = false;
+              autoShutdownDelay = 60;
+            };
+          };
         }
         // mods.proxy;
       files = {
@@ -691,6 +712,23 @@ in {
   environment.systemPackages = [
     inputs.nix-minecraft.packages.${pkgs.stdenv.hostPlatform.system}.nix-modrinth-prefetch
   ];
+
+  security.polkit.enable = true;
+  security.polkit.extraConfig = let
+  in ''
+    polkit.addRule(function(action, subject) {
+      if (action.id == "org.freedesktop.systemd1.manage-units") {
+        var unit = action.lookup("unit");
+        var verb = action.lookup("verb");
+        if ((unit == "minecraft-server-favelarpg.service" || unit == "minecraft-server-guzkei.service") &&
+            (verb == "start" || verb == "stop" || verb == "restart")) {
+          if (subject.user == "${config.services.minecraft-servers.user}") {
+            return polkit.Result.YES;
+          }
+        }
+      }
+    });
+  '';
 
   sops.secrets = let
     secretsToAttrs = server: secrets:

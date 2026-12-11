@@ -86,6 +86,7 @@ SETS = {
             "EBqEP7Kk", # GeyserPackSync
             "G2AvD9yv", # AutoViaUpdater
             "9eGKb6K1", # voicechat-velocity
+            "7BmrOiXl", # Autoserver
         ],
     },
 }

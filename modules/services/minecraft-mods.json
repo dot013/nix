@@ -1,8 +1,8 @@
 {
   "favelarpg": {
-    "mods/BedrockSimpleVoice-Fabric-MC26.3-0.3.0.jar": {
-      "sha512": "ee7a91b4d7be8e5933be289a36fa398773050bb2928014ae39615828dd3485fb25fc0ebd7ee00b5506b86dd22f4db1e0846923ddf68558a9d39ddf909f0797a8",
-      "url": "https://cdn.modrinth.com/data/29nX8CUQ/versions/Afbm2zBO/BedrockSimpleVoice-Fabric-MC26.3-0.3.0.jar"
+    "mods/BedrockSimpleVoice-Fabric-MC26.3-0.4.0.jar": {
+      "sha512": "bbadedebfb5bc9115ba3b50fe16aebbcba249d38d300496ffc1a004c2fd4db673601d36090ba50adfbe3dd6e833d8d51b92f245d8cd2564c06833d4729b8fd69",
+      "url": "https://cdn.modrinth.com/data/29nX8CUQ/versions/ormzlNf6/BedrockSimpleVoice-Fabric-MC26.3-0.4.0.jar"
     },
     "mods/FabricProxy-Lite-2.12.0.jar": {
       "sha512": "b479c3ed1fe83929cad40e5c925ae2702da879b88a0271a24266cd21ecc037953f347cbe61ac7b7334e087544ee2ce5bf1f041fc3e64f50474404ad564c146f7",
@@ -22,9 +22,9 @@
     }
   },
   "favelasmp": {
-    "mods/BedrockSimpleVoice-Fabric-MC26.3-0.3.0.jar": {
-      "sha512": "ee7a91b4d7be8e5933be289a36fa398773050bb2928014ae39615828dd3485fb25fc0ebd7ee00b5506b86dd22f4db1e0846923ddf68558a9d39ddf909f0797a8",
-      "url": "https://cdn.modrinth.com/data/29nX8CUQ/versions/Afbm2zBO/BedrockSimpleVoice-Fabric-MC26.3-0.3.0.jar"
+    "mods/BedrockSimpleVoice-Fabric-MC26.3-0.4.0.jar": {
+      "sha512": "bbadedebfb5bc9115ba3b50fe16aebbcba249d38d300496ffc1a004c2fd4db673601d36090ba50adfbe3dd6e833d8d51b92f245d8cd2564c06833d4729b8fd69",
+      "url": "https://cdn.modrinth.com/data/29nX8CUQ/versions/ormzlNf6/BedrockSimpleVoice-Fabric-MC26.3-0.4.0.jar"
     },
     "mods/FabricProxy-Lite-2.12.0.jar": {
       "sha512": "b479c3ed1fe83929cad40e5c925ae2702da879b88a0271a24266cd21ecc037953f347cbe61ac7b7334e087544ee2ce5bf1f041fc3e64f50474404ad564c146f7",
@@ -58,9 +58,9 @@
       "sha512": "eb2bb31e51068aad2581b7864ea7b11b1209ba1c2b27551cd5837d9b312b818b73bb47c06374b46b99b73401c62c6b6c115f702c55aed6afd467ad8ad6448de4",
       "url": "https://cdn.modrinth.com/data/eXts2L7r/versions/lXytLqWj/placeholder-api-3.2.0%2B26.3.jar"
     },
-    "mods/unplugged_afk-v0.2.6-mc26.3.jar": {
-      "sha512": "bb722940624f4434e454997f611a70bed4cda55cf379de7c21742e129c94af7190ca52ea2ef14c418e58b363358d225dcb7b3f33cf42f5c9d2ddd53e63188282",
-      "url": "https://cdn.modrinth.com/data/VlR3taCz/versions/zxEWidsQ/unplugged_afk-v0.2.6-mc26.3.jar"
+    "mods/unplugged_afk-v0.2.8-mc26.3.jar": {
+      "sha512": "4cddc5f5e9d7c8c3275131990fbb8a96e67b907a6d4c21b3e6acb65d474e7d270310f4f6bacc52cb8340a83921eba1a915449134d5d870953e713fc9a12f46d9",
+      "url": "https://cdn.modrinth.com/data/VlR3taCz/versions/e3JoFIjW/unplugged_afk-v0.2.8-mc26.3.jar"
     },
     "mods/voicechat-discord-fabric-26.1-3.2.2.jar": {
       "sha512": "175662fff196131854288de824b2e96e3ca7b242fb5b3a6cd059f575545ed68e15516bd3464cfd86eec38b8e7ea7e9ae5d3ea0efff3830d864044eb4263dd89c",
@@ -68,13 +68,17 @@
     }
   },
   "proxy": {
+    "plugins/AutoServer-velocity-1.5.6.jar": {
+      "sha512": "fd075bbf81f67d3c6ae7fcadbcae3648d159c7062c608a41f42a759f4987e192481f16f84e08c374a12e3e2a3049c895ceaaee2cca2259a1cc20bbdb3bc19e21",
+      "url": "https://cdn.modrinth.com/data/7BmrOiXl/versions/yXwEi1et/AutoServer-velocity-1.5.6.jar"
+    },
     "plugins/AutoViaUpdater-10.1.0.jar": {
       "sha512": "e28035c693120df81558460dc6fc580ec3c0bfcb92b2c6421737d7f9a69609ad30b725a105ffc9b74e2eb4d4f4ab2e8efd29a747ce8af7a8380e141d3025fd51",
       "url": "https://cdn.modrinth.com/data/G2AvD9yv/versions/1GqZNmBx/AutoViaUpdater-10.1.0.jar"
     },
-    "plugins/BedrockSimpleVoice-Velocity-0.3.0.jar": {
-      "sha512": "20474ff1671d5d1016888188e3d9d58779821c52cf54c1d64eb3c408fbc5dfaa1162faabde123235223984d23ac2ed3781aeefac86ab194d5d4f30601f073ee0",
-      "url": "https://cdn.modrinth.com/data/29nX8CUQ/versions/J3ZojHMa/BedrockSimpleVoice-Velocity-0.3.0.jar"
+    "plugins/BedrockSimpleVoice-Velocity-0.4.0.jar": {
+      "sha512": "ecb3b58b1c199bd4fd4c7f8bfb170c0d64753b65c8179b7386f6d6a15c3d6404cf6a01bece97862c1a6c613fc5e16c0917ca071ec4d76ebdbf7ddac989551336",
+      "url": "https://cdn.modrinth.com/data/29nX8CUQ/versions/zIx0rhl3/BedrockSimpleVoice-Velocity-0.4.0.jar"
     },
     "plugins/geyserpacksync-velocity-2.0-SNAPSHOT.jar": {
       "sha512": "f90390713933ccabfbd2dd45fae2bc095351764e5843340d18523bcb1fac28fdfc16e05f17303b183674de83bafa2458550ba6ff7cc9e07bf1d59c86c671c38a",
