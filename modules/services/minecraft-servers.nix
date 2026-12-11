@@ -125,8 +125,8 @@ in {
             servers.favelarpg = {
               startupDelay = 10;
               shutdownDelay = 10;
-              start = "/run/wrappers/bin/sudo ${systemctl} start minecraft-server-favelarpg";
-              stop = "/run/wrappers/bin/sudo ${systemctl} stop minecraft-server-favelarpg";
+              start = "${systemctl} start minecraft-server-favelarpg";
+              stop = "${systemctl} stop minecraft-server-favelarpg";
               remote = false;
               autoShutdownDelay = 60;
             };
