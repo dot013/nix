@@ -52,6 +52,9 @@
           (getExe devkitPkgs.zsh)
         ];
         environment.pathsToLink = ["/share/zsh"];
+        environment.variables = {
+          "MOSH_SERVER_NETWORK_TMOUT" = 24 * 60 * 60; # One day
+        };
       };
     };
 
