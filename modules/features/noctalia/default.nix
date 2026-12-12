@@ -292,9 +292,7 @@
             ffmpeg
           ];
           programs.noctalia.settings = with config.lib.stylix.colors.withHashtag; {
-            control_center = {
-              hidden_tabs = ["monitor"];
-            };
+            control_center = {};
             theme = {
               mode = config.stylix.polarity;
               source = "custom";
@@ -328,7 +326,9 @@
                 concave_edge_corners = false;
                 margin_ends = 3;
 
-                start = ["workspaces"];
+                start =
+                  (optionals isLaptop ["brightness" "nightlight"])
+                  ++ ["workspaces"];
                 center = ["date" "clock"];
                 end =
                   ["privacy" "spacer_2" "volume" "spacer_2" "notifications"]
@@ -336,7 +336,7 @@
                   ++ ["control-center"];
 
                 monitor.DP-3 = mkIf (!isLaptop) {
-                  start = [];
+                  start = ["brightness" "nightlight"];
                   center = [];
                   end = ["workspaces"];
                 };
@@ -352,6 +352,16 @@
                 credential_source = "file";
                 password_file = "${osConfig.sops.secrets."features/noctalia/home_nextcloud/password".path}";
               };
+            };
+            brightness = {
+              enable_ddutil = true;
+              minimum_brightness = 0.3;
+              sync_all_monitors = true;
+            };
+            nightlight = {
+              enabled = true;
+              temperature_day = 6500;
+              temperature_night = 3000;
             };
             plugins = {
               enabled = [
@@ -383,6 +393,12 @@
               pill_scale = 0.5;
               show_labels = false;
               style = "regular";
+            };
+            widget.nightlight = {};
+            widget.brightness = {
+              show_glyph = true;
+              show_label = false;
+              peek = true;
             };
             wallpaper.default = {
               # path = ../../static/evangelion-unit-02-3840x2160-14082-modified.png;
@@ -512,7 +528,7 @@
             okular
           ];
         in {
-          home.packages = apps;
+          home.packages = apps ++ [pkgs.gcr];
 
           programs.mpv.enable = true;
           programs.mpv.package = pkgs-unstable.mpv;
@@ -539,6 +555,8 @@
             default = ["umbriel" "kde"];
             "org.freedesktop.impl.portal.FileChooser" = ["luciole" "umbriel" "kde"];
           };
+
+          services.gnome-keyring.enable = true;
 
           systemd.user.services.polkit-gnome-authentication-agent-1 = {
             Unit = {
@@ -602,6 +620,9 @@
             config.gtk.iconTheme.package
           ];
         })
+        {
+          home.packages = with pkgs; [nextcloud-client];
+        }
       ];
     };
 }
