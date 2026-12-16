@@ -325,6 +325,17 @@ in {
             ];
           };
         }
+        {
+          name = "go-get";
+          action = "ALLOW";
+          expression = {
+            all = [
+              ''userAgent.startsWith("GoCommand/")''
+              ''"go-get" in query''
+              ''query["go-get"] == "1"''
+            ];
+          };
+        }
         {import = "(data)/apps/gitea-rss-feeds.yaml";}
         {import = "(data)/clients/git.yaml";}
         {import = "(data)/clients/go-get.yaml";}
