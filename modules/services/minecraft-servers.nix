@@ -118,10 +118,10 @@ in {
           in {
             checkForUpdates = false;
             messages = {
-              prefix = "[Favela Network]";
-              starting = "O servidor irá automaticamente abrir, aguarde um pouco.";
-              failed = "Um error aconteceu enquanto o servidor estava sendo aberto, contate um admin.";
-              notify = "Servidor aberto, você será conectado automaticamente em alguns segundos.";
+              prefix = "<gold>[FavelaSMP]</gold> ";
+              starting = "O servidor irá automaticamente abrir, §aaguarde um pouco§r.";
+              failed = "<red>Um error aconteceu enquanto o servidor estava sendo aberto, contate um admin.</red>";
+              notify = "Servidor aberto, <aqua>você será conectado automaticamente em alguns segundos</aqua>.";
             };
             servers.favelarpg = {
               startupDelay = 10;
