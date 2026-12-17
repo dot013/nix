@@ -38,10 +38,6 @@
       "sha512": "f50dfd146e5ee74300cf3170ab6868e407cdcbe6804ca499680e749a966e34fe859e90f72e49efd8549c9dcb632df8506380e3746d5a00cfabd0c06a12e5271e",
       "url": "https://cdn.modrinth.com/data/swbUV1cr/versions/a0AceKdM/bluemap-5.30-fabric.jar"
     },
-    "mods/dcintegration-fabric-MC26.2-3.2.1.jar": {
-      "sha512": "a12fac873120d5eff88c016516139a91089b36d88b7fab54e922615f4e083f63aee00ad7a3551085b38ffc9b8445bd94aa47b4654db8e4616d267c734136f1f9",
-      "url": "https://cdn.modrinth.com/data/rbJ7eS5V/versions/AzljeO7W/dcintegration-fabric-MC26.2-3.2.1.jar"
-    },
     "mods/git-pack-manager-fabric-26.1-5.3.3+fabric+26.1.jar": {
       "sha512": "4221bc6adddb31e7894d2bdbfc6d13f336ca10d4ac8439402e7d89007027ee9da2458924709043bcc9b5beebd526bc4ed34cae284718634be79e9c5a90b35f0c",
       "url": "https://cdn.modrinth.com/data/PV38O99l/versions/tM6BDxTb/git-pack-manager-fabric-26.1-5.3.3%2Bfabric%2B26.1.jar"
@@ -79,6 +75,10 @@
     "plugins/BedrockSimpleVoice-Velocity-0.4.0.jar": {
       "sha512": "ecb3b58b1c199bd4fd4c7f8bfb170c0d64753b65c8179b7386f6d6a15c3d6404cf6a01bece97862c1a6c613fc5e16c0917ca071ec4d76ebdbf7ddac989551336",
       "url": "https://cdn.modrinth.com/data/29nX8CUQ/versions/zIx0rhl3/BedrockSimpleVoice-Velocity-0.4.0.jar"
+    },
+    "plugins/VelocityDiscord-2.0.0.jar": {
+      "sha512": "d591aac305a9872ae625076bfcd266d13328a94949f25dea28abc3fcbb7b2050b5b2b911ca734e18e35f2e3db92284e7953b012595dcc064f1764d3664203780",
+      "url": "https://cdn.modrinth.com/data/Gpn18C8b/versions/Bajv6xoX/VelocityDiscord-2.0.0.jar"
     },
     "plugins/geyserpacksync-velocity-2.0-SNAPSHOT.jar": {
       "sha512": "f90390713933ccabfbd2dd45fae2bc095351764e5843340d18523bcb1fac28fdfc16e05f17303b183674de83bafa2458550ba6ff7cc9e07bf1d59c86c671c38a",

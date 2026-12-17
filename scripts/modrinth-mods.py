@@ -54,7 +54,6 @@ SETS = {
             "bWrNNfkb", # Floodgate
             "29nX8CUQ", # Bedrock Simple Voice
             "swbUV1cr", # bluemap
-            "rbJ7eS5V", # dcintegration
             "S1jG5YV5", # voicechat-discord
             "PV38O99l", # git-pack-manager
             "6HncyfPB", # mesh-lib
@@ -87,6 +86,7 @@ SETS = {
             "G2AvD9yv", # AutoViaUpdater
             "9eGKb6K1", # voicechat-velocity
             "7BmrOiXl", # Autoserver
+            "Gpn18C8b", # Velocity Discord
         ],
     },
 }

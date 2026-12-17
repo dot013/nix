@@ -49,6 +49,7 @@ in {
           "/geyser reload"
           "/globalwhitelist reload"
           "/viaversion reload"
+          "/discord reload"
         ] [
           (map (v: "echo '${v}' > ${cfg.runDir}/proxy.stdin"))
           (join "\n")
@@ -161,6 +162,9 @@ in {
           // {
             block-versions = ["1.20.5-1.20.6" "1.21-1.21.1" "1.21.2-1.21.3" "1.21.4"];
           };
+
+        "plugins/discord/config.toml" =
+          config.sops.secrets."services/minecraft/proxy-discord".path;
       };
       package = pkgs.velocityServers.velocity.override {
         jre_headless = pkgs.jdk25_headless;
@@ -312,10 +316,6 @@ in {
             httpPort = serverProperties.server-port + 100;
             exposedPort = 443;
           };
-
-          # Discord
-          "config/Discord-Integration.toml" =
-            config.sops.secrets."services/minecraft/favelasmp-discord".path;
 
           # Voicechat
           "config/voicechat/voicechat-server.properties".value = {
@@ -758,9 +758,9 @@ in {
       "services/minecraft/proxy-secret"
       "services/minecraft/proxy-voicechat-properties"
       "services/minecraft/proxy-bsv-config"
+      "services/minecraft/proxy-discord"
     ])
     // (secretsToAttrs "favelasmp" [
-      "services/minecraft/favelasmp-discord"
       "services/minecraft/favelasmp-pack-manager"
       "services/minecraft/favelasmp-ops"
       "services/minecraft/favelasmp-voicechat-properties"
