@@ -81,11 +81,13 @@ in {
               show-ping-requests = true;
               tcp-fast-open = true;
             };
+            motd = "<i>Bem vindo ao <gold>FavelaSMP</gold>!</i>";
             bind = "0.0.0.0:25565";
             forced-hosts = {};
             online-mode = true;
             player-info-forwarding-mode = "modern";
-            ping-passthrough = "description";
+            ping-passthrough = "disabled";
+            sample-players-in-ping = true;
             servers = {
               favelasmp = "127.0.0.1:30066";
               favelarpg = "127.0.0.1:30067";
@@ -94,6 +96,18 @@ in {
             };
             show-max-players = 13;
           };
+        "server-icon.png" = pkgs.stdenv.mkDerivation {
+          name = "favelasmp-icon.png";
+          src = pkgs.fetchurl {
+            url = "https://favelasmp.guz.one/favicon.png";
+            hash = "sha256-7esVcKDOOTD0AiMsX+V9hax5HjLjO0Wj+OW4zt/LgGY=";
+          };
+          phases = ["buildPhase"];
+          nativeBuildInputs = [pkgs.imagemagick];
+          buildPhase = ''
+            magick $src -resize 64x64 $out
+          '';
+        };
       };
       symlinks =
         {
@@ -119,9 +133,9 @@ in {
             checkForUpdates = false;
             messages = {
               prefix = "<gold>[FavelaSMP]</gold> ";
-              starting = "O servidor irá automaticamente abrir, §aaguarde um pouco§r.";
+              starting = "O servidor irá automaticamente abrir, <aqua>aguarde um pouco</aqua>.";
               failed = "<red>Um error aconteceu enquanto o servidor estava sendo aberto, contate um admin.</red>";
-              notify = "Servidor aberto, <aqua>você será conectado automaticamente em alguns segundos</aqua>.";
+              notify = "Servidor aberto, <green>você será conectado automaticamente em alguns segundos</green>.";
             };
             servers.favelarpg = {
               startupDelay = 10;
@@ -196,6 +210,8 @@ in {
         "-XX:G1MaxNewSizePercent=80"
         "-XX:G1MixedGCLiveThresholdPercent=50"
         "-XX:+AlwaysPreTouch"
+        "-DMC_DEBUG_ENABLED"
+        "-DMC_DEBUG_ENABLE_FARLANDS"
       ];
       package = pkgs.fabricServers."fabric-${replaceStrings ["."] ["_"] mcVersion}".override {
         jre_headless = pkgs.jdk25_headless;
