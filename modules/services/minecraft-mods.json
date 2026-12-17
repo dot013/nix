@@ -12,6 +12,10 @@
       "sha512": "9185fc96c0f301ee0867d83065c210277062ad3d1536e9d4231263fa32ed3223d008268c48de9e00f0e9a2240a2c45c438934d01efa40b1b523b0d072eb322d5",
       "url": "https://cdn.modrinth.com/data/bWrNNfkb/versions/m9eO07Zi/Floodgate-Fabric-2.2.7-b69.jar"
     },
+    "mods/nojoin-26.3-1.0.0.jar": {
+      "sha512": "0e6ff1aba6cf26bcc669af9a45c322ffa8416bd53682196c4d4828d24a74ad87d8c9cb727e49930100d95b38dca4da7f55924703eaca9afc60ffd0cc8c0b1d13",
+      "url": "https://cdn.modrinth.com/data/CMvDRgRq/versions/TVCMDAIw/nojoin-26.3-1.0.0.jar"
+    },
     "mods/server-resourcepack-manager-1.2.0.jar": {
       "sha512": "298dfd4cc424c316b29f408556aa8216aae42e47c3503e6722cc756b7caa118e5ea4054fad4c27b30450ccad384ed48dd4fd48956e27a584fe669b4bc954a65e",
       "url": "https://cdn.modrinth.com/data/vCtds5od/versions/QHGXOarO/server-resourcepack-manager-1.2.0.jar"
